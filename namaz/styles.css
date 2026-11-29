@@ -60,6 +60,10 @@ main{max-width:1040px}
 .prayer-table tr.next th,.prayer-table tr.next td{color:var(--green-dark);font-weight:700}
 .next-tag{margin-inline-start:10px;padding:2px 7px;border-radius:9px;background:#e3ece6;color:var(--green-dark);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
 @media(max-width:600px){.schedule-screen .selected-location{font-size:34px}}
+/* City pages: the h1 reads "Shia Namaz Timing Today in <city>"; the words before the city sit above it, small. */
+.heading-kicker{display:block;margin:0 0 6px;font:700 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.place-heading{align-items:last baseline}
+.location-screen .location-heading{font:normal clamp(36px,5vw,48px)/1.06 var(--serif);letter-spacing:-.035em;margin:0}
 @media(max-width:600px){.date-line{flex-direction:column;gap:2px}.date-line .dot{display:none}}
 
 /* Loading: the page keeps its final shape; times and the Hijri date wait as soft bars. */
