@@ -8,7 +8,7 @@
 // "app" are the Shia Namaz app's own reviewed strings (data/strings/<lang>.json). Everything
 // else here was written for the site and reviewed before it ships: az, tr, de, ar, fa and ur by
 // native readers; fr, gu, hi, ru and sw by ChatGPT through codex (2026-11-24), which the owner
-// counts as the final review from then on (no native reader). German has no app translation at all. Arabic takes the same app strings
+// counts as the final review from then on (no native reader). The city_* strings (az, de, ar city pages) by codex 2026-12-01. German has no app translation at all. Arabic takes the same app strings
 // as Azerbaijani and Turkish, plus its site text (reviewed 2026-11-06), and reads right to left:
 // its page says dir="rtl" and styles.css uses start/end, not left/right.
 (() => {
@@ -27,6 +27,14 @@
     en: {
       title: 'Shia Namaz Time Today | Shia Prayer Times for Your City',
       description: "Today's Shia namaz timing for your city (Ja'fari): Fajr, Dhuhr, Asr, Maghrib after sunset, Isha and Shari'i midnight. Print a free weekly or monthly timetable.",
+      // City pages (/<lang>/<city>/, build-pages.js): {name} the city, {country}, {min}/{max} minutes. The English
+      // city pages keep build-pages.js's own wording; these English lines are the source the translations follow.
+      city_title: 'Shia Prayer Times Today in {name} | Azan Time',
+      city_description: "Today's Shia (Ja'fari) prayer times and azan time in {name}, {country}: Fajr, Dhuhr, Asr, Maghrib after sunset, Isha and Shari'i midnight. Print a monthly timetable.",
+      city_kicker: 'Shia prayer times today in',
+      city_maghrib_html: 'In {name}, Maghrib comes {min} to {max} minutes after sunset through the year. <a href="/articles/why-maghrib-after-sunset">Why Maghrib is after sunset</a>',
+      city_match: "If your mosque's times differ, you can match them under Calculation settings.",
+      cities_heading: 'Prayer times by city', nearest_cities: 'Nearest cities',
       language: 'Language', guides: 'Guides',
       nav_times: 'Prayer times', get_app_long: 'Get the app', get_app_short: 'Get app',
       your_city: 'Your city', show_times: 'Show times',
@@ -86,6 +94,12 @@
     az: {
       title: 'Şəhəriniz üçün bugünkü şiə namaz vaxtları | Shia Namaz',
       description: 'Olduğunuz yer üçün bugünkü şiə namaz vaxtları (Cəfəri): Fəcr, Zöhr, Əsr, Məğrib (gün batandan sonra), İşa və şəri gecə yarısı. Aylıq cədvəli çap edin.',
+      city_title: '{name} namaz vaxtları bu gün (şiə) | Azan vaxtı',
+      city_description: '{name} üçün bugünkü şiə namaz vaxtları və azan vaxtı: İmsak, Fəcr, Zöhr, Əsr, Məğrib (gün batandan sonra), İşa və şəri gecə yarısı. Aylıq namaz təqvimini çap edin.',
+      city_kicker: 'Bugünkü şiə namaz vaxtları',
+      city_maghrib_html: '{name} şəhərində Məğrib namazının vaxtı il boyu gün batandan {min}–{max} dəqiqə sonra başlayır. <a href="/articles/why-maghrib-after-sunset">Məğrib namazının vaxtı niyə gün batandan sonra başlayır?</a>',
+      city_match: '«Hesablama ayarları» bölməsində saytdakı namaz vaxtlarını məscidinizin cədvəlinə uyğunlaşdıra bilərsiniz.',
+      cities_heading: 'Şəhərlər üzrə namaz vaxtları', nearest_cities: 'Ən yaxın şəhərlər',
       language: 'Dil', guides: 'Bələdçilər',
       nav_times: 'Namaz vaxtları', get_app_long: 'Tətbiqi yükləyin', get_app_short: 'Tətbiq',
       your_city: 'Şəhəriniz', show_times: 'Vaxtları göstər',
@@ -212,6 +226,12 @@
     de: {
       title: 'Schiitische Gebetszeiten heute für Ihre Stadt | Shia Namaz',
       description: "Schiitische Gebetszeiten heute für Ihren Ort (Ja'fari): Fadschr, Dhuhr, Asr, Maghrib nach Sonnenuntergang, Ischa und Schar'i-Mitternacht. Monatsplan drucken.",
+      city_title: 'Shia-Gebetszeiten heute in {name} | Schiitische Gebetszeiten',
+      city_description: "Shia-Gebetszeiten (Ja'fari) heute in {name}, {country}: Fadschr, Dhuhr, Asr, Maghrib nach Sonnenuntergang, Ischa und Schar'i-Mitternacht. Monatsplan drucken.",
+      city_kicker: 'Schiitische Gebetszeiten heute in',
+      city_maghrib_html: 'Je nach Jahreszeit beginnt Maghrib in {name} {min} bis {max} Minuten nach Sonnenuntergang. <a href="/articles/why-maghrib-after-sunset">Warum Maghrib erst nach Sonnenuntergang beginnt</a>',
+      city_match: 'Falls die Gebetszeiten Ihrer Moschee abweichen, können Sie die hier angezeigten Zeiten unter „Berechnungseinstellungen“ entsprechend anpassen.',
+      cities_heading: 'Gebetszeiten nach Stadt', nearest_cities: 'Städte in der Nähe',
       language: 'Sprache', guides: 'Ratgeber',
       nav_times: 'Gebetszeiten', get_app_long: 'App herunterladen', get_app_short: 'App',
       your_city: 'Ihre Stadt', show_times: 'Zeiten anzeigen',
@@ -277,6 +297,12 @@
     ar: {
       title: 'مواقيت الصلاة للشيعة اليوم في مدينتك | Shia Namaz',
       description: 'مواقيت الصلاة اليوم وفق المذهب الجعفري بحسب موقعك: الفجر والظهر والعصر والمغرب بعد غروب الشمس والعشاء ومنتصف الليل. اطبع جدول الشهر.',
+      city_title: 'مواقيت الصلاة للشيعة في {name} اليوم | موعد الأذان',
+      city_description: 'مواقيت الصلاة والأذان اليوم في {name}، {country} وفق المذهب الجعفري: الفجر والظهر والعصر والمغرب بعد الغروب والعشاء ومنتصف الليل الشرعي. اطبع جدول الشهر.',
+      city_kicker: 'مواقيت الصلاة للشيعة اليوم في',
+      city_maghrib_html: 'في {name}، يتراوح عدد الدقائق من غروب الشمس إلى دخول وقت المغرب بين {min} و{max} على مدار السنة. <a href="/articles/why-maghrib-after-sunset">لماذا يدخل وقت المغرب بعد غروب الشمس؟</a>',
+      city_match: 'إذا اختلفت المواقيت المعروضة عن مواقيت مسجدك، فيمكنك ضبطها من «إعدادات الحساب» لتوافق مواقيت المسجد.',
+      cities_heading: 'مواقيت الصلاة حسب المدينة', nearest_cities: 'أقرب المدن',
       language: 'اللغة', // app
       guides: 'الإرشادات',
       nav_times: 'مواقيت الصلاة', get_app_long: 'حمّل التطبيق', get_app_short: 'حمّل التطبيق',
