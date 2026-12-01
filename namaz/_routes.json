@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "include": [
+    "/sydney/",
+    "/melbourne/",
+    "/brisbane/",
+    "/perth/",
+    "/adelaide/",
+    "/canberra/"
+  ],
+  "exclude": []
+}

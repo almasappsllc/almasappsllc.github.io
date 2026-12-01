@@ -8,7 +8,7 @@
 // "app" are the Shia Namaz app's own reviewed strings (data/strings/<lang>.json). Everything
 // else here was written for the site and reviewed before it ships: az, tr, de, ar, fa and ur by
 // native readers; fr, gu, hi, ru and sw by ChatGPT through codex (2026-11-24), which the owner
-// counts as the final review from then on (no native reader). The city_* strings (az, de, ar city pages) by codex 2026-12-01. German has no app translation at all. Arabic takes the same app strings
+// counts as the final review from then on (no native reader). The city_* strings (az, de, ar city pages) by codex 2026-12-01; fa and ar's city_title_IQ 2026-12-02. German has no app translation at all. Arabic takes the same app strings
 // as Azerbaijani and Turkish, plus its site text (reviewed 2026-11-06), and reads right to left:
 // its page says dir="rtl" and styles.css uses start/end, not left/right.
 (() => {
@@ -303,6 +303,8 @@
       city_maghrib_html: 'في {name}، يتراوح عدد الدقائق من غروب الشمس إلى دخول وقت المغرب بين {min} و{max} على مدار السنة. <a href="/articles/why-maghrib-after-sunset">لماذا يدخل وقت المغرب بعد غروب الشمس؟</a>',
       city_match: 'إذا اختلفت المواقيت المعروضة عن مواقيت مسجدك، فيمكنك ضبطها من «إعدادات الحساب» لتوافق مواقيت المسجد.',
       cities_heading: 'مواقيت الصلاة حسب المدينة', nearest_cities: 'أقرب المدن',
+      // Iraq searches "وقت الاذان في <city> اليوم" and "اوقات الصلاة <city>" (search-markets-2026-12-01.md), so its pages lead with the adhan.
+      city_title_IQ: 'وقت الأذان في {name} اليوم | مواقيت الصلاة للشيعة',
       language: 'اللغة', // app
       guides: 'الإرشادات',
       nav_times: 'مواقيت الصلاة', get_app_long: 'حمّل التطبيق', get_app_short: 'حمّل التطبيق',
@@ -370,6 +372,14 @@
     fa: {
       title: 'اوقات نماز امروز به افق شهر شما (فقه شیعه) | Shia Namaz',
       description: 'اوقات نماز امروز بر اساس فقه جعفری برای موقعیت مکانی شما: فجر، ظهر، عصر، مغرب پس از غروب آفتاب، عشا و نیمه‌شب. جدول ماهانه را چاپ کنید.',
+      // City pages (2026-12-02) for Afghanistan and the Persian- and Dari-speaking diaspora in Germany and Austria:
+      // Iranians search "اوقات شرعی هامبورگ", Afghans "اوقات نماز شیعه در المان" (search-markets-2026-12-01.md).
+      city_title: 'اوقات شرعی {name} | وقت اذان امروز و اوقات نماز شیعه',
+      city_description: 'اوقات نماز شیعه (فقه جعفری) و وقت اذان امروز در {name}، {country}: فجر، ظهر، عصر، مغرب (پس از غروب آفتاب)، عشا و نیمه‌شب شرعی. جدول ماهانه را چاپ کنید.',
+      city_kicker: 'اوقات شرعی امروز در',
+      city_maghrib_html: 'در {name}، وقت مغرب در طول سال {min} تا {max} دقیقه پس از غروب آفتاب است. <a href="/articles/why-maghrib-after-sunset">چرا وقت مغرب پس از غروب آفتاب است؟</a>',
+      city_match: 'در «تنظیمات محاسبه» می‌توانید اوقات نماز این صفحه را با اوقات مسجدتان هماهنگ کنید.',
+      cities_heading: 'اوقات شرعی به تفکیک شهر', nearest_cities: 'نزدیک‌ترین شهرها',
       language: 'زبان', // app
       guides: 'راهنماها',
       nav_times: 'اوقات نماز', // app

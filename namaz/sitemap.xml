@@ -126,6 +126,12 @@
   <url><loc>https://shianamaz.com/basra/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/kufa/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/samarra/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/hillah/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/nasiriyah/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/amarah/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/diwaniyah/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/kut/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/samawah/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/tehran/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/qom/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/mashhad/</loc><lastmod>2026-12-01</lastmod></url>
@@ -135,6 +141,7 @@
   <url><loc>https://shianamaz.com/kabul/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/herat/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/mazar-i-sharif/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/bamyan/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/manama/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/kuwait-city/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/qatif/</loc><lastmod>2026-12-01</lastmod></url>
@@ -156,6 +163,7 @@
   <url><loc>https://shianamaz.com/baalbek/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/sidon/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/bint-jbeil/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/hermel/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/damascus/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/istanbul/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/dar-es-salaam/</loc><lastmod>2026-12-01</lastmod></url>
@@ -188,17 +196,45 @@
   <url><loc>https://shianamaz.com/hajigabul/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/ismayilli/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/de/berlin/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/berlin/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/de/hamburg/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/hamburg/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/de/munich/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/munich/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/de/frankfurt/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/frankfurt/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/de/hannover/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/hannover/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/de/bremen/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/bremen/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/de/cologne/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/cologne/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/de/stuttgart/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/stuttgart/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/de/nuremberg/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/nuremberg/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/de/wuppertal/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/wuppertal/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/de/mainz/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/mainz/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/de/vienna/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/vienna/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/baghdad/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/karbala/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/najaf/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/basra/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/kufa/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/samarra/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/hillah/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/nasiriyah/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/amarah/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/diwaniyah/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/kut/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/samawah/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/kabul/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/herat/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/mazar-i-sharif/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/fa/bamyan/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/ar/manama/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/ar/kuwait-city/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/ar/qatif/</loc><lastmod>2026-12-01</lastmod></url>
@@ -214,6 +250,13 @@
   <url><loc>https://shianamaz.com/ar/abu-dhabi/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/ar/sharjah/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/ar/muscat/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/beirut/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/tyre/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/nabatieh/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/baalbek/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/sidon/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/bint-jbeil/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://shianamaz.com/ar/hermel/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/az/baku/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/az/ganja/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://shianamaz.com/az/sumgait/</loc><lastmod>2026-12-01</lastmod></url>
