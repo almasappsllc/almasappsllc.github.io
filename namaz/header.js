@@ -16,9 +16,11 @@
   }, true);
 })();
 
-// Store-button taps: a tap on a Google Play or App Store link fetches /go/play.txt or
-// /go/apple.txt with the link's campaign (utm_campaign or ct) and the page, so Cloudflare logs
-// it. namaz/tools/campaigns.py counts them. No cookie, nothing stored, no third party.
+// Store-button taps: a tap on a Google Play or App Store link fetches
+// /go/<store>/<campaign>/<page> (store play or apple; campaign from utm_campaign or ct), so
+// Cloudflare logs the path; the address answers 404, which costs nothing. Path, not query:
+// the free plan's analytics can't read query strings. namaz/tools/campaigns.py counts them.
+// No cookie, nothing stored, no third party.
 (() => {
   document.addEventListener('click', event => {
     const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
@@ -29,7 +31,8 @@
     if (!store) return;
     const campaign = store === 'apple' ? url.searchParams.get('ct')
       : new URLSearchParams(url.searchParams.get('referrer') || '').get('utm_campaign');
-    const query = new URLSearchParams({ c: campaign || 'none', p: location.pathname });
-    try { fetch(`/go/${store}.txt?${query}`, { keepalive: true, cache: 'no-store' }).catch(() => {}); } catch { /* never block the link */ }
+    const page = location.pathname.replace(/^\/+|\/+$/g, '') || 'home';
+    const path = `/go/${store}/${encodeURIComponent(campaign || 'none')}/${page}`;
+    try { fetch(path, { keepalive: true, cache: 'no-store' }).catch(() => {}); } catch { /* never block the link */ }
   }, true);
 })();
