@@ -19,7 +19,7 @@
 // Store-button taps: a tap on a Google Play or App Store link fetches
 // /go/<store>/<campaign>/<page> (store play or apple; campaign from utm_campaign or ct), so
 // Cloudflare logs the path; the address answers 404, which costs nothing. Path, not query:
-// the free plan's analytics can't read query strings. namaz/tools/campaigns.py counts them.
+// the free plan's analytics can't read query strings. almas-tools' stats/campaigns.py counts them.
 // No cookie, nothing stored, no third party.
 (() => {
   document.addEventListener('click', event => {

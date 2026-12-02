@@ -93,7 +93,7 @@
     },
     az: {
       title: 'Şəhəriniz üçün bugünkü şiə namaz vaxtları | Shia Namaz',
-      description: 'Olduğunuz yer üçün bugünkü şiə namaz vaxtları (Cəfəri): Fəcr, Zöhr, Əsr, Məğrib (gün batandan sonra), İşa və şəri gecə yarısı. Aylıq cədvəli çap edin.',
+      description: 'Olduğunuz yer üçün bugünkü şiə namaz vaxtları (Cəfəri məzhəbi): Fəcr, Zöhr, Əsr, Məğrib (gün batandan sonra), İşa və şəri gecə yarısı. Aylıq cədvəli çap edin.',
       city_title: '{name} namaz vaxtları bu gün (şiə) | Azan vaxtı',
       city_description: '{name} üçün bugünkü şiə namaz vaxtları və azan vaxtı: İmsak, Fəcr, Zöhr, Əsr, Məğrib (gün batandan sonra), İşa və şəri gecə yarısı. Aylıq namaz təqvimini çap edin.',
       city_kicker: 'Bugünkü şiə namaz vaxtları',
@@ -104,7 +104,7 @@
       nav_times: 'Namaz vaxtları', get_app_long: 'Tətbiqi yükləyin', get_app_short: 'Tətbiq',
       your_city: 'Şəhəriniz', show_times: 'Vaxtları göstər',
       heading: 'Namaz vaxtlarınızı öyrənin',
-      intro_html: 'Shia Namaz tətbiqinin öz hesablaması ilə Cəfəri namaz vaxtları, <a href="/articles/why-maghrib-after-sunset">Məğrib gün batımından sonra</a>. Şəhərinizi bu cihazda yadda saxlayırıq.',
+      intro_html: 'Shia Namaz tətbiqinin öz hesablaması ilə Cəfəri məzhəbinə görə namaz vaxtları, <a href="/articles/why-maghrib-after-sunset">Məğrib gün batımından sonra</a>. Şəhərinizi bu cihazda yadda saxlayırıq.',
       type_city: 'Şəhərinizi yazın', search_placeholder: 'Şəhər adını yazmağa başlayın', city_choices: 'Şəhər seçimləri',
       use_location: 'Məkanımdan istifadə et',
       finding_location: 'Məkanınız tapılır…', // app
@@ -152,11 +152,11 @@
       err_imsak: 'İmsak üçün dəqiqə fərqi 0 ilə 120 arasında olmalıdır.',
       err_adjust: 'Vaxt düzəlişləri -120 ilə 120 dəqiqə arasında olmalıdır.',
       err_search: 'Şəhər axtarışı əlçatan deyil. İnternet bağlantınızı yoxlayın və ya koordinatları daxil edin.',
-      sheet_school: 'Cəfəri', get_app: 'Tətbiqi yükləyin', on_stores: 'Shia Namaz App Store və Google Play-də',
+      sheet_school: 'Cəfəri məzhəbi', get_app: 'Tətbiqi yükləyin', on_stores: 'Shia Namaz App Store və Google Play-də',
       col_day: 'Gün', col_date: 'Tarix', col_hijri: 'Hicri',
       sheet_hijri_note: 'Tətbiq hilalın nə vaxt görünə biləcəyini hesablayaraq hicri tarixləri müəyyən edir. Bu tarixlər yerli səviyyədə elan edilən tarixlərdən bir gün fərqlənə bilər.',
       sheet_hijri_note_city: 'Tətbiq bu şəhərdə hilalın nə vaxt görünə biləcəyini hesablayaraq hicri tarixləri müəyyən edir. Bu tarixlər yerli səviyyədə elan edilən tarixlərdən bir gün fərqlənə bilər.',
-      sheet_occasions_note: 'Mühüm günlər məşhur Cəfəri rəvayətlərinə əsaslanır.',
+      sheet_occasions_note: 'Mühüm günlər Cəfəri məzhəbinin məşhur rəvayətlərinə əsaslanır.',
       sheet_approx_maghrib: 'Bu günlərin bəzilərində Günəş Məğrib bucağına çatmır. Həmin günlərdə Günəşin üfüqə nəzərən ən aşağı mövqedə olduğu an Məğrib vaxtı kimi götürülür.',
       sheet_approx_angle: 'Bu günlərin bəzilərində günəş bucaqlardan birinə çatmır; həmin vaxtlar yüksək enlik qaydası ilə hesablanır.',
     },
@@ -516,14 +516,14 @@
     // 2026-11-24. Western digits.
     gu: {
       title: 'આજના શિયા નમાઝના સમય | તમારા શહેર માટે શિયા નમાઝના સમય',
-      description: 'તમારા સ્થાન માટે આજના શિયા નમાઝના સમય (જાફરી પદ્ધતિ મુજબ): ફજર, ઝોહર, અસર, સૂર્યાસ્ત પછી મગરિબ, ઇશા અને અડધી રાત. માસિક સમયપત્રક છાપો.',
+      description: 'તમારા સ્થાન માટે આજના શિયા નમાઝના સમય (જાફરી મઝહબ મુજબ): ફજર, ઝોહર, અસર, સૂર્યાસ્ત પછી મગરિબ, ઇશા અને અડધી રાત. માસિક સમયપત્રક છાપો.',
       language: 'ભાષા', // app
       guides: 'માર્ગદર્શિકાઓ',
       nav_times: 'નમાઝના સમય', // app
       get_app_long: 'એપ મેળવો', get_app_short: 'એપ',
       your_city: 'તમારું શહેર', show_times: 'સમય બતાવો',
       heading: 'તમારા નમાઝના સમય જુઓ',
-      intro_html: 'Shia Namaz એપની પોતાની ગણતરી મુજબ જાફરી સમય, <a href="/articles/why-maghrib-after-sunset">મગરિબ સૂર્યાસ્ત પછી</a>. અમે આ ઉપકરણ પર તમારું શહેર યાદ રાખીશું.',
+      intro_html: 'Shia Namaz એપની પોતાની ગણતરી મુજબ જાફરી મઝહબના સમય, <a href="/articles/why-maghrib-after-sunset">મગરિબ સૂર્યાસ્ત પછી</a>. અમે આ ઉપકરણ પર તમારું શહેર યાદ રાખીશું.',
       type_city: 'તમારું શહેર લખો', search_placeholder: 'શહેરનું નામ લખવાનું શરૂ કરો', city_choices: 'શહેરના વિકલ્પો',
       use_location: 'મારું સ્થાન વાપરો',
       finding_location: 'તમારું સ્થાન શોધાઈ રહ્યું છે…', // app
@@ -573,11 +573,11 @@
       err_imsak: 'ઇમ્સાક ફજર પહેલાં 0 થી 120 મિનિટ વચ્ચે હોવો જોઈએ.',
       err_adjust: 'સમયનું સમાયોજન -120 થી 120 મિનિટ વચ્ચે હોવું જોઈએ.',
       err_search: 'શહેર શોધ ઉપલબ્ધ નથી. તમારું કનેક્શન તપાસો, અથવા નિર્દેશાંકો દાખલ કરો.',
-      sheet_school: 'જાફરી', get_app: 'એપ મેળવો', on_stores: 'Shia Namaz, App Store અને Google Play પર',
+      sheet_school: 'જાફરી મઝહબ', get_app: 'એપ મેળવો', on_stores: 'Shia Namaz, App Store અને Google Play પર',
       col_day: 'દિવસ', col_date: 'તારીખ', col_hijri: 'હિજરી',
       sheet_hijri_note: 'હિજરી તારીખો એપની ચંદ્રદર્શનની ગણતરીને અનુસરે છે અને સ્થાનિક જાહેરાતથી એક દિવસ જુદી હોઈ શકે છે.',
       sheet_hijri_note_city: 'હિજરી તારીખો આ શહેર માટે એપની ચંદ્રદર્શનની ગણતરીને અનુસરે છે અને સ્થાનિક જાહેરાતથી એક દિવસ જુદી હોઈ શકે છે.',
-      sheet_occasions_note: 'પ્રસંગોની તારીખો પ્રચલિત જાફરી રિવાયતો મુજબ છે.',
+      sheet_occasions_note: 'પ્રસંગોની તારીખો જાફરી મઝહબની પ્રચલિત રિવાયતો મુજબ છે.',
       sheet_approx_maghrib: 'આમાંના કેટલાક દિવસોએ સૂર્ય મગરિબના ખૂણા સુધી પહોંચતો નથી. એ દિવસોએ રાત્રે સૂર્ય ક્ષિતિજથી સૌથી વધુ નીચે હોય તે સમય મગરિબ માટે લેવાય છે.',
       sheet_approx_angle: 'આમાંના કેટલાક દિવસોએ સૂર્ય ખૂણાઓમાંથી એક સુધી પહોંચતો નથી; તે સમય ઉચ્ચ અક્ષાંશ નિયમથી ગણાય છે.',
     },
