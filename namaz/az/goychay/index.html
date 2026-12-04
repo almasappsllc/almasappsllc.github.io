@@ -16,8 +16,8 @@
   <meta property="og:image" content="https://shianamaz.com/icon.png">
   <meta name="description" content="Göyçay üçün bugünkü şiə namaz vaxtları və azan vaxtı: İmsak, Fəcr, Zöhr, Əsr, Məğrib (gün batandan sonra), İşa və şəri gecə yarısı. Aylıq namaz təqvimini çap edin.">
   <title>Göyçay namaz vaxtları bu gün (şiə) | Azan vaxtı</title>
-  <link rel="stylesheet" href="styles.css?v=e25d67625e">
-  <link rel="preload" href="vendor/namaz-engine.js?v=e25d67625e" as="script">
+  <link rel="stylesheet" href="styles.css?v=98762bcc53">
+  <link rel="preload" href="vendor/namaz-engine.js?v=98762bcc53" as="script">
 </head>
 <body class="app">
   <header class="site-header">
@@ -85,7 +85,6 @@
       </section>
       <details class="settings-details">
         <summary data-i18n="settings">Hesablama ayarları</summary>
-        <p class="settings-help" data-i18n="hijri_help">Tətbiq olduğunuz yerdə hilalın nə vaxt görünə biləcəyini hesablayaraq hicri tarixi müəyyən edir. Bu tarix yerli səviyyədə elan edilən tarixdən bir gün fərqlənə bilər.</p>
         <label for="method" data-i18n="method">Üsul</label>
         <select id="method"><option value="QUM" data-i18n="method_QUM">Qum</option><option value="TEHRAN" data-i18n="method_TEHRAN">Tehran</option><option value="CUSTOM" data-i18n="method_CUSTOM">Fərdi bucaqlar</option></select>
         <p class="settings-help" data-i18n="method_help">Məscidinizin tövsiyə etdiyi üsuldan istifadə edin.</p>
@@ -99,9 +98,9 @@
         <label for="time-zone" data-i18n="time_zone">Saat qurşağı</label><input id="time-zone" type="text" placeholder="America/Toronto">
         <p class="settings-help" data-i18n="zone_help">Standart olaraq cihazınızın saat qurşağı istifadə olunur.</p>
         <label class="checkbox-row"><input id="show-imsak" type="checkbox"> <span data-i18n="include_imsak">İmsakı göstər</span></label>
-        <label id="imsak-offset-wrap" for="imsak-offset" hidden><span data-i18n="imsak_minutes">Fəcrdən neçə dəqiqə əvvəl</span><input id="imsak-offset" type="number" min="0" max="120" step="1" value="0"></label>
+        <label id="imsak-offset-wrap" for="imsak-offset" hidden><span data-i18n="imsak_minutes">Fəcrdən neçə dəqiqə əvvəl</span><input id="imsak-offset" type="number" min="0" max="120" step="1" value="10"></label>
         <details class="adjustment-details"><summary data-i18n="adjust_summary">Vaxtları ayrıca tənzimləyin</summary><p class="settings-help" data-i18n="adjust_help">Yerli cədvələ uyğunlaşdırmaq üçün dəqiqə əlavə edin və ya çıxın.</p><div id="time-adjustments" class="adjustment-grid"></div></details>
-        <button class="button update-button" id="update-times" type="button" data-i18n="update">Cədvəli yenilə</button>
+        <p class="settings-help" data-i18n="hijri_help">Tətbiq olduğunuz yerdə hilalın nə vaxt görünə biləcəyini hesablayaraq hicri tarixi müəyyən edir. Bu tarix yerli səviyyədə elan edilən tarixdən bir gün fərqlənə bilər.</p>
       </details>
       <p id="approximation-note" class="approximation" hidden></p>
       <section class="city-about" aria-label="Məğrib: Göyçay">
@@ -118,10 +117,10 @@
     <span>© 2026 Almas Apps</span>
   </footer>
   <script type="application/json" id="page-city">{"lat":40.651,"lon":47.742,"label":"Göyçay, Azərbaycan","zone":"Asia/Baku"}</script>
-  <script src="header.js?v=e25d67625e" defer></script>
-  <script src="i18n.js?v=e25d67625e" defer></script>
-  <script src="engine.js?v=e25d67625e" defer></script>
-  <script src="print.js?v=e25d67625e" defer></script>
-  <script src="app.js?v=e25d67625e" defer></script>
+  <script src="header.js?v=98762bcc53" defer></script>
+  <script src="i18n.js?v=98762bcc53" defer></script>
+  <script src="engine.js?v=98762bcc53" defer></script>
+  <script src="print.js?v=98762bcc53" defer></script>
+  <script src="app.js?v=98762bcc53" defer></script>
 </body>
 </html>

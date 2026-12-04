@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://shianamaz.com/icon.png">
   <meta name="description" content="Shia namaz timing in Mumbai, India today (Fiqa Jafria): Fajr, Zuhr, Asr, Maghrib after sunset, Isha and Shari'i midnight. Print a weekly or monthly timetable.">
   <title>Shia Namaz Timing in Mumbai Today (Fiqa Jafria)</title>
-  <link rel="stylesheet" href="styles.css?v=e25d67625e">
-  <link rel="preload" href="vendor/namaz-engine.js?v=e25d67625e" as="script">
+  <link rel="stylesheet" href="styles.css?v=98762bcc53">
+  <link rel="preload" href="vendor/namaz-engine.js?v=98762bcc53" as="script">
 </head>
 <body class="app">
   <header class="site-header">
@@ -82,7 +82,6 @@
       </section>
       <details class="settings-details">
         <summary data-i18n="settings">Calculation settings</summary>
-        <p class="settings-help" data-i18n="hijri_help">The Hijri date follows the app’s moon-sighting calculation for your location and can differ from local announcements by a day.</p>
         <label for="method" data-i18n="method">Method</label>
         <select id="method"><option value="QUM" data-i18n="method_QUM">Qom</option><option value="TEHRAN" data-i18n="method_TEHRAN">Tehran</option><option value="CUSTOM" data-i18n="method_CUSTOM">Custom angles</option></select>
         <p class="settings-help" data-i18n="method_help">Use the method recommended by your mosque.</p>
@@ -96,9 +95,9 @@
         <label for="time-zone" data-i18n="time_zone">Time zone</label><input id="time-zone" type="text" placeholder="America/Toronto">
         <p class="settings-help" data-i18n="zone_help">Your device's time zone is used by default.</p>
         <label class="checkbox-row"><input id="show-imsak" type="checkbox"> <span data-i18n="include_imsak">Include Imsak</span></label>
-        <label id="imsak-offset-wrap" for="imsak-offset" hidden><span data-i18n="imsak_minutes">Minutes before Fajr</span><input id="imsak-offset" type="number" min="0" max="120" step="1" value="0"></label>
+        <label id="imsak-offset-wrap" for="imsak-offset" hidden><span data-i18n="imsak_minutes">Minutes before Fajr</span><input id="imsak-offset" type="number" min="0" max="120" step="1" value="10"></label>
         <details class="adjustment-details"><summary data-i18n="adjust_summary">Adjust individual times</summary><p class="settings-help" data-i18n="adjust_help">Add or subtract minutes to match a local timetable.</p><div id="time-adjustments" class="adjustment-grid"></div></details>
-        <button class="button update-button" id="update-times" type="button" data-i18n="update">Update timetable</button>
+        <p class="settings-help" data-i18n="hijri_help">The Hijri date follows the app’s moon-sighting calculation for your location and can differ from local announcements by a day.</p>
       </details>
       <p id="approximation-note" class="approximation" hidden></p>
       <section class="city-about" aria-label="Maghrib in Mumbai">
@@ -116,10 +115,10 @@
     <span>© 2026 Almas Apps</span>
   </footer>
   <script type="application/json" id="page-city">{"lat":19.073,"lon":72.883,"label":"Mumbai, Maharashtra, India","zone":"Asia/Kolkata"}</script>
-  <script src="header.js?v=e25d67625e" defer></script>
-  <script src="i18n.js?v=e25d67625e" defer></script>
-  <script src="engine.js?v=e25d67625e" defer></script>
-  <script src="print.js?v=e25d67625e" defer></script>
-  <script src="app.js?v=e25d67625e" defer></script>
+  <script src="header.js?v=98762bcc53" defer></script>
+  <script src="i18n.js?v=98762bcc53" defer></script>
+  <script src="engine.js?v=98762bcc53" defer></script>
+  <script src="print.js?v=98762bcc53" defer></script>
+  <script src="app.js?v=98762bcc53" defer></script>
 </body>
 </html>

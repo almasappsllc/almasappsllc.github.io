@@ -16,8 +16,8 @@
   <meta property="og:image" content="https://shianamaz.com/icon.png">
   <meta name="description" content="اوقات نماز شیعه (فقه جعفری) و وقت اذان امروز در تبریز، ایران: فجر، ظهر، عصر، مغرب (پس از غروب آفتاب)، عشا و نیمه‌شب شرعی. جدول ماهانه را چاپ کنید.">
   <title>اوقات شرعی تبریز | وقت اذان امروز و اوقات نماز شیعه</title>
-  <link rel="stylesheet" href="styles.css?v=e25d67625e">
-  <link rel="preload" href="vendor/namaz-engine.js?v=e25d67625e" as="script">
+  <link rel="stylesheet" href="styles.css?v=98762bcc53">
+  <link rel="preload" href="vendor/namaz-engine.js?v=98762bcc53" as="script">
 </head>
 <body class="app">
   <header class="site-header">
@@ -85,7 +85,6 @@
       </section>
       <details class="settings-details">
         <summary data-i18n="settings">تنظیمات محاسبه</summary>
-        <p class="settings-help" data-i18n="hijri_help">تاریخ قمری بر اساس محاسبات برنامه برای رؤیت هلال در موقعیت مکانی شما تعیین می‌شود و ممکن است با اعلام‌های محلی یک روز تفاوت داشته باشد.</p>
         <label for="method" data-i18n="method">روش</label>
         <select id="method"><option value="QUM" data-i18n="method_QUM">قم</option><option value="TEHRAN" data-i18n="method_TEHRAN">تهران</option><option value="CUSTOM" data-i18n="method_CUSTOM">زاویه‌های دلخواه</option></select>
         <p class="settings-help" data-i18n="method_help">از روشی استفاده کنید که مسجد شما توصیه می‌کند.</p>
@@ -99,9 +98,9 @@
         <label for="time-zone" data-i18n="time_zone">منطقه زمانی</label><input id="time-zone" type="text" placeholder="America/Toronto">
         <p class="settings-help" data-i18n="zone_help">منطقه زمانی دستگاه شما به‌طور پیش‌فرض استفاده می‌شود.</p>
         <label class="checkbox-row"><input id="show-imsak" type="checkbox"> <span data-i18n="include_imsak">نمایش زمان امساک</span></label>
-        <label id="imsak-offset-wrap" for="imsak-offset" hidden><span data-i18n="imsak_minutes">دقیقه پیش از فجر</span><input id="imsak-offset" type="number" min="0" max="120" step="1" value="0"></label>
+        <label id="imsak-offset-wrap" for="imsak-offset" hidden><span data-i18n="imsak_minutes">دقیقه پیش از فجر</span><input id="imsak-offset" type="number" min="0" max="120" step="1" value="10"></label>
         <details class="adjustment-details"><summary data-i18n="adjust_summary">تنظیم جداگانه اوقات نماز</summary><p class="settings-help" data-i18n="adjust_help">برای هماهنگی با جدول اوقات محلی، به هر وقت چند دقیقه اضافه کنید یا از آن کم کنید.</p><div id="time-adjustments" class="adjustment-grid"></div></details>
-        <button class="button update-button" id="update-times" type="button" data-i18n="update">به‌روزرسانی جدول</button>
+        <p class="settings-help" data-i18n="hijri_help">تاریخ قمری بر اساس محاسبات برنامه برای رؤیت هلال در موقعیت مکانی شما تعیین می‌شود و ممکن است با اعلام‌های محلی یک روز تفاوت داشته باشد.</p>
       </details>
       <p id="approximation-note" class="approximation" hidden></p>
       <section class="city-about" aria-label="مغرب: تبریز">
@@ -118,10 +117,10 @@
     <span>© 2026 Almas Apps</span>
   </footer>
   <script type="application/json" id="page-city">{"lat":38.08,"lon":46.292,"label":"تبریز, ایران","zone":"Asia/Tehran"}</script>
-  <script src="header.js?v=e25d67625e" defer></script>
-  <script src="i18n.js?v=e25d67625e" defer></script>
-  <script src="engine.js?v=e25d67625e" defer></script>
-  <script src="print.js?v=e25d67625e" defer></script>
-  <script src="app.js?v=e25d67625e" defer></script>
+  <script src="header.js?v=98762bcc53" defer></script>
+  <script src="i18n.js?v=98762bcc53" defer></script>
+  <script src="engine.js?v=98762bcc53" defer></script>
+  <script src="print.js?v=98762bcc53" defer></script>
+  <script src="app.js?v=98762bcc53" defer></script>
 </body>
 </html>

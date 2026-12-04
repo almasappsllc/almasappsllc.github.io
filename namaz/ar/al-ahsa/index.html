@@ -16,8 +16,8 @@
   <meta property="og:image" content="https://shianamaz.com/icon.png">
   <meta name="description" content="مواقيت الصلاة والأذان اليوم في الأحساء، المملكة العربية السعودية وفق المذهب الجعفري: الفجر والظهر والعصر والمغرب بعد الغروب والعشاء ومنتصف الليل الشرعي. اطبع جدول الشهر.">
   <title>مواقيت الصلاة للشيعة في الأحساء اليوم | موعد الأذان</title>
-  <link rel="stylesheet" href="styles.css?v=e25d67625e">
-  <link rel="preload" href="vendor/namaz-engine.js?v=e25d67625e" as="script">
+  <link rel="stylesheet" href="styles.css?v=98762bcc53">
+  <link rel="preload" href="vendor/namaz-engine.js?v=98762bcc53" as="script">
 </head>
 <body class="app">
   <header class="site-header">
@@ -85,7 +85,6 @@
       </section>
       <details class="settings-details">
         <summary data-i18n="settings">إعدادات الحساب</summary>
-        <p class="settings-help" data-i18n="hijri_help">يُحدَّد التاريخ الهجري وفق حساب التطبيق لرؤية الهلال في موقعك، وقد يختلف بيوم واحد عن التاريخ الذي تعلنه الجهات المحلية.</p>
         <label for="method" data-i18n="method">طريقة الحساب</label>
         <select id="method"><option value="QUM" data-i18n="method_QUM">قم</option><option value="TEHRAN" data-i18n="method_TEHRAN">طهران</option><option value="CUSTOM" data-i18n="method_CUSTOM">زوايا مخصّصة</option></select>
         <p class="settings-help" data-i18n="method_help">استخدم طريقة الحساب التي يوصي بها مسجدك.</p>
@@ -99,9 +98,9 @@
         <label for="time-zone" data-i18n="time_zone">المنطقة الزمنية</label><input id="time-zone" type="text" placeholder="America/Toronto">
         <p class="settings-help" data-i18n="zone_help">تُستخدم المنطقة الزمنية لجهازك افتراضيًا.</p>
         <label class="checkbox-row"><input id="show-imsak" type="checkbox"> <span data-i18n="include_imsak">إظهار الإمساك</span></label>
-        <label id="imsak-offset-wrap" for="imsak-offset" hidden><span data-i18n="imsak_minutes">عدد الدقائق قبل الفجر</span><input id="imsak-offset" type="number" min="0" max="120" step="1" value="0"></label>
+        <label id="imsak-offset-wrap" for="imsak-offset" hidden><span data-i18n="imsak_minutes">عدد الدقائق قبل الفجر</span><input id="imsak-offset" type="number" min="0" max="120" step="1" value="10"></label>
         <details class="adjustment-details"><summary data-i18n="adjust_summary">تعديل كل وقت على حدة</summary><p class="settings-help" data-i18n="adjust_help">أضف دقائق إلى الأوقات أو اطرح منها لمطابقتها مع جدول المواقيت المحلي.</p><div id="time-adjustments" class="adjustment-grid"></div></details>
-        <button class="button update-button" id="update-times" type="button" data-i18n="update">حدّث الجدول</button>
+        <p class="settings-help" data-i18n="hijri_help">يُحدَّد التاريخ الهجري وفق حساب التطبيق لرؤية الهلال في موقعك، وقد يختلف بيوم واحد عن التاريخ الذي تعلنه الجهات المحلية.</p>
       </details>
       <p id="approximation-note" class="approximation" hidden></p>
       <section class="city-about" aria-label="المغرب: الأحساء">
@@ -118,10 +117,10 @@
     <span>© 2026 Almas Apps</span>
   </footer>
   <script type="application/json" id="page-city">{"lat":25.365,"lon":49.588,"label":"الأحساء, المملكة العربية السعودية","zone":"Asia/Riyadh"}</script>
-  <script src="header.js?v=e25d67625e" defer></script>
-  <script src="i18n.js?v=e25d67625e" defer></script>
-  <script src="engine.js?v=e25d67625e" defer></script>
-  <script src="print.js?v=e25d67625e" defer></script>
-  <script src="app.js?v=e25d67625e" defer></script>
+  <script src="header.js?v=98762bcc53" defer></script>
+  <script src="i18n.js?v=98762bcc53" defer></script>
+  <script src="engine.js?v=98762bcc53" defer></script>
+  <script src="print.js?v=98762bcc53" defer></script>
+  <script src="app.js?v=98762bcc53" defer></script>
 </body>
 </html>

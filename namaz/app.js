@@ -86,7 +86,8 @@ function restorePreferences(preferences){
   document.querySelector('#high-lat').value=preferences.highLat||'AUTO';
   timeZoneInput.value=preferences.zone||deviceZone;
   document.querySelector('#show-imsak').checked=!!preferences.showImsak;
-  document.querySelector('#imsak-offset').value=preferences.imsakOffset||'0';
+  // Imsak 10 minutes before Fajr by default; a saved 0 was the old default (Imsak = Fajr), so it moves too.
+  document.querySelector('#imsak-offset').value=Number(preferences.imsakOffset)>0?preferences.imsakOffset:'10';
   document.querySelector('#imsak-offset-wrap').hidden=!preferences.showImsak;
   clockToggle.checked=!!preferences.clock24;
   for(const input of document.querySelectorAll('[data-adjust]'))input.value=preferences.offsets?.[input.dataset.adjust]||'0';
@@ -167,7 +168,17 @@ document.querySelector('#import-coordinates').addEventListener('click',()=>{
 document.querySelector('#change-city').addEventListener('click',()=>{if(pageCity)return location.assign(document.querySelector('.brand').getAttribute('href'));openLocation();citySearch.value='';citySearch.focus()});
 methodSelect.addEventListener('change',()=>{document.querySelector('#custom-angles').hidden=methodSelect.value!=='CUSTOM'});
 document.querySelector('#show-imsak').addEventListener('change',()=>{document.querySelector('#imsak-offset-wrap').hidden=!document.querySelector('#show-imsak').checked});
-document.querySelector('#update-times').addEventListener('click',()=>calculateTimes());
+// Settings apply as they change; typed numbers wait for a pause, and an empty or out-of-range one waits for a fix.
+let settingsTimer=null;
+function settingsChanged(event){
+  clearTimeout(settingsTimer);
+  const inputs=[...document.querySelectorAll('.settings-details input')];
+  if(inputs.some(input=>input.type==='number'&&(input.value===''||!input.checkValidity())))return;
+  settingsTimer=setTimeout(()=>calculateTimes(),event.type==='input'?400:0);
+}
+const settingsPanel=document.querySelector('.settings-details');
+settingsPanel.addEventListener('change',event=>{if(event.target!==timeZoneInput||timeZoneInput.value.trim())settingsChanged(event)});
+settingsPanel.addEventListener('input',event=>{if(event.target instanceof HTMLInputElement&&event.target.type==='number')settingsChanged(event)});
 for(const button of document.querySelectorAll('[data-print]'))button.addEventListener('click',async()=>{
   if(!selectedPlace)return;
   const label=button.querySelector('strong'),text=label.textContent;
@@ -212,18 +223,36 @@ function computeSettings(){
     highLat:value('high-lat'),showImsak:document.querySelector('#show-imsak').checked,imsakOffset:value('imsak-offset'),
     offsets:Object.fromEntries([...document.querySelectorAll('[data-adjust]')].map(input=>[input.dataset.adjust,input.value]))};
 }
+// "in 1 hr 12 min" to the next prayer, in the page's language; whole minutes, rounded up.
+function countdown(ms){
+  const total=Math.max(1,Math.ceil(ms/60000)),h=Math.floor(total/60),m=total%60;
+  // Arabic, Hindi, Turkish and Azerbaijani abbreviate hours and minutes too far (1 س, 1 घं॰), so they get whole words.
+  const lang=NamazI18n.lang,display=['ar','hi','tr','az'].includes(lang)?'long':'short';
+  const unit=u=>new Intl.NumberFormat(NamazI18n.locale,{style:'unit',unit:u,unitDisplay:display});
+  const parts=[h?unit('hour').format(h):'',m?unit('minute').format(m):''].filter(Boolean);
+  return t('next_in',{time:parts.join(lang==='ar'?' و':lang==='fa'?' و ':' ')});
+}
 // The rows, in the clock the visitor chose; the 24-hour switch redraws them without recalculating.
 function showTimes(payload){
   shownTimes=payload;
   const clock=NamazEngine.clock(payload.zone,clockToggle.checked);
-  const prayers=['FAJR','DHUHR','ASR','MAGHRIB','ISHA'],now=Date.now();
+  const prayers=['FAJR','DHUHR','ASR','MAGHRIB','ISHA','MIDNIGHT'],now=Date.now();
   const nextId=payload.rows.find(row=>prayers.includes(row.id)&&row.time.getTime()>now)?.id;
   document.querySelector('#prayer-rows').innerHTML=payload.rows.map(row=>{
     const cls=[['SUNRISE','SUNSET','IMSAK'].includes(row.id)?'marker':'',row.id===nextId?'next':''].filter(Boolean).join(' ');
     const shown=clock(row.time);
-    return `<tr${cls?` class="${cls}"`:''}><th scope="row">${prayerName(row.id)}${row.id===nextId?`<span class="next-tag">${t('next')}</span>`:''}</th><td>${shown.time}${shown.period?`<span class="period">${shown.period}</span>`:''}</td></tr>`;
+    return `<tr${cls?` class="${cls}"`:''}><th scope="row">${prayerName(row.id)}${row.id===nextId?`<span class="next-tag">${countdown(row.time.getTime()-now)}</span>`:''}</th><td>${shown.time}${shown.period?`<span class="period">${shown.period}</span>`:''}</td></tr>`;
   }).join('');
 }
+// The next prayer moves on as time passes: checked each 30 seconds and when the tab comes back.
+// A new day in the timetable's zone recalculates the whole table.
+function refreshNext(){
+  if(!shownTimes||scheduleScreen.hidden||document.hidden||scheduleScreen.classList.contains('is-loading'))return;
+  if(localDateInZone(shownTimes.zone)!==shownTimes.date)return calculateTimes();
+  showTimes(shownTimes);
+}
+setInterval(refreshNext,30000);
+document.addEventListener('visibilitychange',refreshNext);
 clockToggle.addEventListener('change',()=>{rememberPreferences();if(shownTimes)showTimes(shownTimes);showRamadan()});
 // A city page's Ramadan table (build-pages.js writes it with the Qom method) in the visitor's
 // own settings and clock, with an Imsak column when they have Imsak on.

@@ -26,8 +26,8 @@
   <meta property="og:image" content="https://shianamaz.com/icon.png">
   <meta name="description" content="તમારા સ્થાન માટે આજના શિયા નમાઝના સમય (જાફરી મઝહબ મુજબ): ફજર, ઝોહર, અસર, સૂર્યાસ્ત પછી મગરિબ, ઇશા અને અડધી રાત. માસિક સમયપત્રક છાપો.">
   <title>આજના શિયા નમાઝના સમય | તમારા શહેર માટે શિયા નમાઝના સમય</title>
-  <link rel="stylesheet" href="styles.css?v=e25d67625e">
-  <link rel="preload" href="vendor/namaz-engine.js?v=e25d67625e" as="script">
+  <link rel="stylesheet" href="styles.css?v=98762bcc53">
+  <link rel="preload" href="vendor/namaz-engine.js?v=98762bcc53" as="script">
 </head>
 <body class="app">
   <header class="site-header">
@@ -95,7 +95,6 @@
       </section>
       <details class="settings-details">
         <summary data-i18n="settings">ગણતરીની સેટિંગ્સ</summary>
-        <p class="settings-help" data-i18n="hijri_help">હિજરી તારીખ તમારા સ્થાન માટે એપની ચંદ્રદર્શનની ગણતરીને અનુસરે છે અને સ્થાનિક જાહેરાતથી એક દિવસ જુદી હોઈ શકે છે.</p>
         <label for="method" data-i18n="method">પદ્ધતિ</label>
         <select id="method"><option value="QUM" data-i18n="method_QUM">કુમ</option><option value="TEHRAN" data-i18n="method_TEHRAN">તેહરાન</option><option value="CUSTOM" data-i18n="method_CUSTOM">કસ્ટમ ખૂણા</option></select>
         <p class="settings-help" data-i18n="method_help">તમારી મસ્જિદ જે પદ્ધતિની ભલામણ કરે તે વાપરો.</p>
@@ -109,9 +108,9 @@
         <label for="time-zone" data-i18n="time_zone">સમય ઝોન</label><input id="time-zone" type="text" placeholder="America/Toronto">
         <p class="settings-help" data-i18n="zone_help">મૂળભૂત રીતે તમારા ઉપકરણનો સમય ઝોન વપરાય છે.</p>
         <label class="checkbox-row"><input id="show-imsak" type="checkbox"> <span data-i18n="include_imsak">ઇમ્સાક બતાવો</span></label>
-        <label id="imsak-offset-wrap" for="imsak-offset" hidden><span data-i18n="imsak_minutes">ફજર પહેલાં કેટલી મિનિટ</span><input id="imsak-offset" type="number" min="0" max="120" step="1" value="0"></label>
+        <label id="imsak-offset-wrap" for="imsak-offset" hidden><span data-i18n="imsak_minutes">ફજર પહેલાં કેટલી મિનિટ</span><input id="imsak-offset" type="number" min="0" max="120" step="1" value="10"></label>
         <details class="adjustment-details"><summary data-i18n="adjust_summary">દરેક સમય અલગથી ગોઠવો</summary><p class="settings-help" data-i18n="adjust_help">સ્થાનિક સમયપત્રક સાથે મેળ કરવા મિનિટ ઉમેરો અથવા બાદ કરો.</p><div id="time-adjustments" class="adjustment-grid"></div></details>
-        <button class="button update-button" id="update-times" type="button" data-i18n="update">સમયપત્રક અપડેટ કરો</button>
+        <p class="settings-help" data-i18n="hijri_help">હિજરી તારીખ તમારા સ્થાન માટે એપની ચંદ્રદર્શનની ગણતરીને અનુસરે છે અને સ્થાનિક જાહેરાતથી એક દિવસ જુદી હોઈ શકે છે.</p>
       </details>
       <p id="approximation-note" class="approximation" hidden></p>
     </section>
@@ -122,10 +121,10 @@
     <a href="mailto:almasappsllc@gmail.com?subject=Shia%20Namaz%20website%20feedback" data-i18n="contact">મારો સંપર્ક કરો</a>
     <span>© 2026 Almas Apps</span>
   </footer>
-  <script src="header.js?v=e25d67625e" defer></script>
-  <script src="i18n.js?v=e25d67625e" defer></script>
-  <script src="engine.js?v=e25d67625e" defer></script>
-  <script src="print.js?v=e25d67625e" defer></script>
-  <script src="app.js?v=e25d67625e" defer></script>
+  <script src="header.js?v=98762bcc53" defer></script>
+  <script src="i18n.js?v=98762bcc53" defer></script>
+  <script src="engine.js?v=98762bcc53" defer></script>
+  <script src="print.js?v=98762bcc53" defer></script>
+  <script src="app.js?v=98762bcc53" defer></script>
 </body>
 </html>

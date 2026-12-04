@@ -17,8 +17,8 @@
   <meta property="og:image" content="https://shianamaz.com/icon.png">
   <meta name="description" content="Shia-Gebetszeiten (Ja'fari) heute in Gelsenkirchen, Deutschland: Fadschr, Dhuhr, Asr, Maghrib nach Sonnenuntergang, Ischa und Schar'i-Mitternacht. Monatsplan drucken.">
   <title>Shia-Gebetszeiten heute in Gelsenkirchen | Schiitische Gebetszeiten</title>
-  <link rel="stylesheet" href="styles.css?v=e25d67625e">
-  <link rel="preload" href="vendor/namaz-engine.js?v=e25d67625e" as="script">
+  <link rel="stylesheet" href="styles.css?v=98762bcc53">
+  <link rel="preload" href="vendor/namaz-engine.js?v=98762bcc53" as="script">
 </head>
 <body class="app">
   <header class="site-header">
@@ -86,7 +86,6 @@
       </section>
       <details class="settings-details">
         <summary data-i18n="settings">Berechnungseinstellungen</summary>
-        <p class="settings-help" data-i18n="hijri_help">Das Hidschri-Datum folgt der Mondsichtungsberechnung der App für Ihren Standort und kann um einen Tag von örtlichen Ankündigungen abweichen.</p>
         <label for="method" data-i18n="method">Methode</label>
         <select id="method"><option value="QUM" data-i18n="method_QUM">Qom</option><option value="TEHRAN" data-i18n="method_TEHRAN">Teheran</option><option value="CUSTOM" data-i18n="method_CUSTOM">Eigene Winkel</option></select>
         <p class="settings-help" data-i18n="method_help">Verwenden Sie die Methode, die Ihre Moschee empfiehlt.</p>
@@ -100,9 +99,9 @@
         <label for="time-zone" data-i18n="time_zone">Zeitzone</label><input id="time-zone" type="text" placeholder="America/Toronto">
         <p class="settings-help" data-i18n="zone_help">Standardmäßig wird die Zeitzone Ihres Geräts verwendet.</p>
         <label class="checkbox-row"><input id="show-imsak" type="checkbox"> <span data-i18n="include_imsak">Imsak anzeigen</span></label>
-        <label id="imsak-offset-wrap" for="imsak-offset" hidden><span data-i18n="imsak_minutes">Minuten vor Fadschr</span><input id="imsak-offset" type="number" min="0" max="120" step="1" value="0"></label>
+        <label id="imsak-offset-wrap" for="imsak-offset" hidden><span data-i18n="imsak_minutes">Minuten vor Fadschr</span><input id="imsak-offset" type="number" min="0" max="120" step="1" value="10"></label>
         <details class="adjustment-details"><summary data-i18n="adjust_summary">Einzelne Zeiten anpassen</summary><p class="settings-help" data-i18n="adjust_help">Fügen Sie Minuten hinzu oder ziehen Sie sie ab, um einem örtlichen Gebetszeitenplan zu entsprechen.</p><div id="time-adjustments" class="adjustment-grid"></div></details>
-        <button class="button update-button" id="update-times" type="button" data-i18n="update">Gebetszeitenplan aktualisieren</button>
+        <p class="settings-help" data-i18n="hijri_help">Das Hidschri-Datum folgt der Mondsichtungsberechnung der App für Ihren Standort und kann um einen Tag von örtlichen Ankündigungen abweichen.</p>
       </details>
       <p id="approximation-note" class="approximation" hidden></p>
       <section class="city-about" aria-label="Maghrib: Gelsenkirchen">
@@ -119,10 +118,10 @@
     <span>© 2026 Almas Apps</span>
   </footer>
   <script type="application/json" id="page-city">{"lat":51.505,"lon":7.097,"label":"Gelsenkirchen, Deutschland","zone":"Europe/Berlin"}</script>
-  <script src="header.js?v=e25d67625e" defer></script>
-  <script src="i18n.js?v=e25d67625e" defer></script>
-  <script src="engine.js?v=e25d67625e" defer></script>
-  <script src="print.js?v=e25d67625e" defer></script>
-  <script src="app.js?v=e25d67625e" defer></script>
+  <script src="header.js?v=98762bcc53" defer></script>
+  <script src="i18n.js?v=98762bcc53" defer></script>
+  <script src="engine.js?v=98762bcc53" defer></script>
+  <script src="print.js?v=98762bcc53" defer></script>
+  <script src="app.js?v=98762bcc53" defer></script>
 </body>
 </html>
