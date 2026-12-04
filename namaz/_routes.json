@@ -1,6 +1,12 @@
 {
   "version": 1,
   "include": [
+    "/birmingham/",
+    "/manchester/",
+    "/houston/",
+    "/toronto/",
+    "/mississauga/",
+    "/brampton/",
     "/sydney/",
     "/melbourne/",
     "/brisbane/",
