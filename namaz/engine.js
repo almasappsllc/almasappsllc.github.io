@@ -196,7 +196,7 @@
       }
       return kept.map(place => ({
         name: place.name, region: index.regions[`${place.cc}.${place.admin1}`] || '', country: countryName(place.cc),
-        lat: place.lat, lon: place.lon, zone: zoneFor(place.lat, place.lon),
+        lat: place.lat, lon: place.lon, zone: zoneFor(place.lat, place.lon, place.cc),
       }));
     }
     return [];
@@ -257,7 +257,12 @@
 
   // Called when the city screen shows, so the first search does not wait.
   function prepareSearch() { return loadIndex().catch(() => {}); }
-  function zoneFor(lat, lon) {
+  // Countries on one clock whatever the map says: tz-lookup's border near the Line of Control puts
+  // Kargil and Drass (India) in Asia/Karachi, 30 minutes off (2026-12-04). A place whose country is
+  // known takes its country's zone; the coordinates decide only where the country has several.
+  const ONE_ZONE = { IN: 'Asia/Kolkata', PK: 'Asia/Karachi' };
+  function zoneFor(lat, lon, cc) {
+    if (ONE_ZONE[cc]) return ONE_ZONE[cc];
     try { return window.tzlookup ? tzlookup(lat, lon) : null; } catch { return null; }
   }
   async function zoneAt(lat, lon) {
