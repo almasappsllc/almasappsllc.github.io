@@ -128,7 +128,7 @@ main{max-width:1040px}
 
 /* The Hijri date, in gold. */
 :root{--gold:#8f6a22}
-.date-line .hijri-date{color:var(--gold);font-weight:700}
+.date-line .hijri-date{color:var(--gold)}
 
 /* 12- or 24-hour clock. 12-hour shows AM/PM small beside the time. */
 .method-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:4px}
@@ -309,6 +309,16 @@ main{max-width:1040px}
 @media(max-width:600px){.site-header{height:60px}.site-header .header-links{gap:6px}.nav-times,.nav-divider{display:none!important}.site-header .nav-link{font-size:11px;padding:2px 6px 0}.lang-button{gap:4px;padding:0 6px;font-size:11px}.lang-button .menu-chevron{display:none}.app-button{height:36px;padding:0 12px;border-radius:18px;font-size:11px;gap:6px}.app-long{display:none}.app-short{display:inline}.header-label.brand img{width:28px;height:28px}}
 @media(max-width:360px){.site-header .header-links{gap:2px}.app-button svg{display:none}}
 @media print{.site-header{display:none}}
+/* City header: "Change city" follows the region as a link; the method and 24-hour row sit under the table. */
+.place-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:4px 0 0;color:var(--muted);font-size:14px}
+.place-line .selected-region{margin:0;font-size:inherit}
+.place-line .dot{color:var(--muted)}
+.selected-region:empty+.dot{display:none}
+.place-line .text-button{padding:8px 0;margin:-8px 0;border:0;font-size:13px}
+.place-line .text-button:hover{text-decoration:underline}
+.prayer-table+.method-row{margin-top:12px}
+/* Phones: the header bar stays pinned while the page scrolls (menus open below it). */
+@media(max-width:600px){.site-header{position:sticky;top:0;z-index:40}html{scroll-padding-top:60px}}
 
 /* Right to left (Arabic: <html dir="rtl">). The rules above use start/end, which follow the
    page's direction; what start/end can't express is mirrored here. Arabic letters join, so

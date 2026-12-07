@@ -21,8 +21,8 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"اوقات نماز","item":"https://shianamaz.com/fa/"},{"@type":"ListItem","position":2,"name":"مونستر","item":"https://shianamaz.com/fa/munster/"}]}</script>
   <meta name="description" content="اوقات نماز شیعه (فقه جعفری) و وقت اذان امروز در مونستر، آلمان: فجر، ظهر، عصر، مغرب (پس از غروب آفتاب)، عشا و نیمه‌شب شرعی. جدول ماهانه را چاپ کنید.">
   <title>اوقات شرعی مونستر | وقت اذان امروز و اوقات نماز شیعه</title>
-  <link rel="stylesheet" href="styles.css?v=0bb6b74a6e">
-  <link rel="preload" href="vendor/namaz-engine.js?v=0bb6b74a6e" as="script">
+  <link rel="stylesheet" href="styles.css?v=c057d1f269">
+  <link rel="preload" href="vendor/namaz-engine.js?v=c057d1f269" as="script">
 </head>
 <body class="app">
   <header class="site-header">
@@ -71,15 +71,15 @@
 
     <section id="schedule-screen" class="schedule-screen">
       <div class="date-block">
-        <div class="place-heading"><h1 class="selected-location"><span class="heading-kicker">اوقات شرعی امروز در </span><span id="selected-location">مونستر</span></h1><button class="text-button" id="change-city" type="button" data-i18n="change_city">تغییر شهر</button></div>
-        <p id="selected-region" class="selected-region">آلمان</p>
+        <div class="place-heading"><h1 class="selected-location"><span class="heading-kicker">اوقات شرعی امروز در </span><span id="selected-location">مونستر</span></h1></div>
+        <p class="place-line"><span id="selected-region" class="selected-region">آلمان</span><span class="dot" aria-hidden="true">·</span><button class="text-button" id="change-city" type="button" data-i18n="change_city">تغییر شهر</button></p>
         <p class="date-line"><span id="gregorian-date" class="gregorian-date"></span><span class="dot" aria-hidden="true">·</span><span id="hijri-date" class="hijri-date"></span></p>
-        <div class="method-row"><p id="method-line" class="method-line"></p><label class="clock-switch"><input id="clock-24" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span><span data-i18n="h24">قالب 24 ساعته</span></label></div>
       </div>
       <div id="table-message" class="message" role="status" hidden></div>
       <table id="prayer-table" class="prayer-table">
         <tbody id="prayer-rows"></tbody>
       </table>
+      <div class="method-row"><p id="method-line" class="method-line"></p><label class="clock-switch"><input id="clock-24" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span><span data-i18n="h24">قالب 24 ساعته</span></label></div>
       <section class="print-options" aria-labelledby="print-heading">
         <h2 id="print-heading" class="print-heading" data-i18n="print_heading">چاپ جدول اوقات</h2>
         <div class="print-choices">
@@ -122,10 +122,10 @@
     <span>© 2026 Almas Apps</span>
   </footer>
   <script type="application/json" id="page-city">{"lat":51.96,"lon":7.631,"label":"مونستر, آلمان","zone":"Europe/Berlin"}</script>
-  <script src="header.js?v=0bb6b74a6e" defer></script>
-  <script src="i18n.js?v=0bb6b74a6e" defer></script>
-  <script src="engine.js?v=0bb6b74a6e" defer></script>
-  <script src="print.js?v=0bb6b74a6e" defer></script>
-  <script src="app.js?v=0bb6b74a6e" defer></script>
+  <script src="header.js?v=c057d1f269" defer></script>
+  <script src="i18n.js?v=c057d1f269" defer></script>
+  <script src="engine.js?v=c057d1f269" defer></script>
+  <script src="print.js?v=c057d1f269" defer></script>
+  <script src="app.js?v=c057d1f269" defer></script>
 </body>
 </html>
