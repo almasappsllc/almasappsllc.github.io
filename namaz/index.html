@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
   <script>(function(h){if(h==='almasappsllc.github.io'||h==='www.shianamaz.com')location.replace('https://shianamaz.com'+location.pathname.replace(/^\/namaz(?=\/|$)/,'').replace(/\/index\.html$/,'/').replace(/^$/,'/')+location.search+location.hash)})(location.hostname)</script>
-  <script>/* The English home page sends a visitor to their language's page: ?lang= in the link (older emails and printed QR codes), then their last choice, then the browser's language. Crawlers read English and are never sent. A has every language with a page, L only the reviewed ones the browser's language may pick: keep them in step with LANGS and REVIEWED in i18n.js. */(function(){var h=location.hostname;if(h==='almasappsllc.github.io'||h==='www.shianamaz.com')return;var A={az:1,tr:1,de:1,fr:1,ar:1,fa:1,ur:1,gu:1,hi:1,ru:1,sw:1},L={az:1,tr:1,de:1,fr:1,ar:1,fa:1,ur:1,gu:1,hi:1,ru:1,sw:1},q=new URLSearchParams(location.search),l=q.get('lang');if(l&&!A[l]&&l!=='en')l=null;try{if(l)localStorage.setItem('namaz-site-lang',l);else l=localStorage.getItem('namaz-site-lang')}catch(e){}if(!l){var n=navigator.languages||[navigator.language||'en'];for(var i=0;i<n.length;i++){var b=String(n[i]).toLowerCase().split('-')[0];if(b==='en'||L[b]){l=b;break}}}if(!q.has('lang')&&!A[l])return;q.delete('lang');var s=q.toString(),to=(A[l]?'/'+l+'/':'/')+(s?'?'+s:'')+location.hash;if(A[l])location.replace(to);else history.replaceState(null,'',to)})()</script>
+  <script>/* The English home page sends a visitor to their language's page: ?lang= in the link (older emails and printed QR codes), then their last choice, then the browser's language. Crawlers read English and are never sent. A has every language with a page, L only the reviewed ones the browser's language may pick: keep them in step with LANGS and REVIEWED in i18n.js. */(function(){var h=location.hostname;if(h==='almasappsllc.github.io'||h==='www.shianamaz.com')return;var A={az:1,tr:1,de:1,fr:1,ar:1,fa:1,ur:1,gu:1,hi:1,ru:1,sw:1,sv:1},L={az:1,tr:1,de:1,fr:1,ar:1,fa:1,ur:1,gu:1,hi:1,ru:1,sw:1,sv:1},q=new URLSearchParams(location.search),l=q.get('lang');if(l&&!A[l]&&l!=='en')l=null;try{if(l)localStorage.setItem('namaz-site-lang',l);else l=localStorage.getItem('namaz-site-lang')}catch(e){}if(!l){var n=navigator.languages||[navigator.language||'en'];for(var i=0;i<n.length;i++){var b=String(n[i]).toLowerCase().split('-')[0];if(b==='en'||L[b]){l=b;break}}}if(!q.has('lang')&&!A[l])return;q.delete('lang');var s=q.toString(),to=(A[l]?'/'+l+'/':'/')+(s?'?'+s:'')+location.hash;if(A[l])location.replace(to);else history.replaceState(null,'',to)})()</script>
   <link rel="canonical" href="https://shianamaz.com/">
   <link rel="alternate" hreflang="en" href="https://shianamaz.com/">
   <link rel="alternate" hreflang="az" href="https://shianamaz.com/az/">
@@ -18,6 +18,7 @@
   <link rel="alternate" hreflang="hi" href="https://shianamaz.com/hi/">
   <link rel="alternate" hreflang="ru" href="https://shianamaz.com/ru/">
   <link rel="alternate" hreflang="sw" href="https://shianamaz.com/sw/">
+  <link rel="alternate" hreflang="sv" href="https://shianamaz.com/sv/">
   <link rel="alternate" hreflang="x-default" href="https://shianamaz.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shia Namaz">
@@ -31,8 +32,8 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://shianamaz.com/#website","url":"https://shianamaz.com/","name":"Shia Namaz","alternateName":["Shia Namaz Ja'fari Prayer Times","shianamaz.com"],"publisher":{"@id":"https://shianamaz.com/#organization"}},{"@type":"Organization","@id":"https://shianamaz.com/#organization","name":"Shia Namaz","url":"https://shianamaz.com/","logo":"https://shianamaz.com/icon.png","sameAs":["https://apps.apple.com/app/id6817066991","https://play.google.com/store/apps/details?id=com.namaz.prayertimes"]}]}</script>
   <meta name="description" content="Today's Shia namaz timing for your city (Ja'fari): Fajr, Dhuhr, Asr, Maghrib after sunset, Isha and Shari'i midnight. Print a free weekly or monthly timetable.">
   <title>Shia Namaz Time Today | Shia Prayer Times for Your City</title>
-  <link rel="stylesheet" href="styles.css?v=c057d1f269">
-  <link rel="preload" href="vendor/namaz-engine.js?v=c057d1f269" as="script">
+  <link rel="stylesheet" href="styles.css?v=ed31b3cb22">
+  <link rel="preload" href="vendor/namaz-engine.js?v=ed31b3cb22" as="script">
 </head>
 <body class="app">
   <header class="site-header">
@@ -77,7 +78,7 @@
         <button class="button button-quiet" id="apply-coordinates" type="button" data-i18n="use_entered">Use entered coordinates</button>
       </details>
       <p id="location-error" class="message" role="alert" hidden></p>
-      <nav class="city-index" aria-labelledby="city-index-heading"><h2 id="city-index-heading" class="print-heading">Prayer times by city</h2><div class="city-group"><h3>United Kingdom</h3><p><a href="/london/">London</a> <a href="/birmingham/">Birmingham</a> <a href="/manchester/">Manchester</a></p></div><div class="city-group"><h3>United States</h3><p><a href="/new-york/">New York</a> <a href="/los-angeles/">Los Angeles</a> <a href="/houston/">Houston</a> <a href="/dearborn/">Dearborn</a></p></div><div class="city-group"><h3>Canada</h3><p><a href="/toronto/">Toronto</a> <a href="/montreal/">Montréal</a></p></div><div class="city-group"><h3>Australia</h3><p><a href="/sydney/">Sydney</a></p></div><div class="city-group"><h3>Pakistan</h3><p><a href="/karachi/">Karachi</a> <a href="/lahore/">Lahore</a></p></div><div class="city-group"><h3>India</h3><p><a href="/mumbai/">Mumbai</a></p></div><div class="city-group"><h3>Iraq</h3><p><a href="/karbala/">Karbala</a> <a href="/najaf/">Najaf</a></p></div><div class="city-group"><h3>Iran</h3><p><a href="/qom/">Qom</a></p></div><div class="city-group"><h3>Bahrain</h3><p><a href="/manama/">Manama</a></p></div><div class="city-group"><h3>Qatar</h3><p><a href="/doha/">Doha</a></p></div><div class="city-group"><h3>United Arab Emirates</h3><p><a href="/dubai/">Dubai</a></p></div><div class="city-group"><h3>Azerbaijan</h3><p><a href="/baku/">Baku</a></p></div><p class="city-all"><a href="/cities/">See all 235 cities</a></p></nav>
+      <nav class="city-index" aria-labelledby="city-index-heading"><h2 id="city-index-heading" class="print-heading">Prayer times by city</h2><div class="city-group"><h3>United Kingdom</h3><p><a href="/london/">London</a> <a href="/birmingham/">Birmingham</a> <a href="/manchester/">Manchester</a></p></div><div class="city-group"><h3>United States</h3><p><a href="/new-york/">New York</a> <a href="/los-angeles/">Los Angeles</a> <a href="/houston/">Houston</a> <a href="/dearborn/">Dearborn</a></p></div><div class="city-group"><h3>Canada</h3><p><a href="/toronto/">Toronto</a> <a href="/montreal/">Montréal</a></p></div><div class="city-group"><h3>Australia</h3><p><a href="/sydney/">Sydney</a></p></div><div class="city-group"><h3>Pakistan</h3><p><a href="/karachi/">Karachi</a> <a href="/lahore/">Lahore</a></p></div><div class="city-group"><h3>India</h3><p><a href="/mumbai/">Mumbai</a></p></div><div class="city-group"><h3>Iraq</h3><p><a href="/karbala/">Karbala</a> <a href="/najaf/">Najaf</a></p></div><div class="city-group"><h3>Iran</h3><p><a href="/qom/">Qom</a></p></div><div class="city-group"><h3>Bahrain</h3><p><a href="/manama/">Manama</a></p></div><div class="city-group"><h3>Qatar</h3><p><a href="/doha/">Doha</a></p></div><div class="city-group"><h3>United Arab Emirates</h3><p><a href="/dubai/">Dubai</a></p></div><div class="city-group"><h3>Azerbaijan</h3><p><a href="/baku/">Baku</a></p></div><p class="city-all"><a href="/cities/">See all 281 cities</a></p></nav>
     </section>
 
     <section id="schedule-screen" class="schedule-screen" hidden>
@@ -127,10 +128,10 @@
     <a href="mailto:almasappsllc@gmail.com?subject=Shia%20Namaz%20website%20feedback" data-i18n="contact">Contact me</a>
     <span>© 2026 Almas Apps</span>
   </footer>
-  <script src="header.js?v=c057d1f269" defer></script>
-  <script src="i18n.js?v=c057d1f269" defer></script>
-  <script src="engine.js?v=c057d1f269" defer></script>
-  <script src="print.js?v=c057d1f269" defer></script>
-  <script src="app.js?v=c057d1f269" defer></script>
+  <script src="header.js?v=ed31b3cb22" defer></script>
+  <script src="i18n.js?v=ed31b3cb22" defer></script>
+  <script src="engine.js?v=ed31b3cb22" defer></script>
+  <script src="print.js?v=ed31b3cb22" defer></script>
+  <script src="app.js?v=ed31b3cb22" defer></script>
 </body>
 </html>

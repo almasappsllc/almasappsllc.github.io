@@ -1,5 +1,5 @@
 // The site's languages. Each timetable page has its own address per language (/, /az/, /tr/,
-// /de/, /fr/, /ar/, /fa/, /ur/, /gu/, /hi/, /ru/, /sw/, built by namaz/tools/build-pages.js with this file's text already in the HTML) and
+// /de/, /fr/, /ar/, /fa/, /ur/, /gu/, /hi/, /ru/, /sw/, /sv/, built by namaz/tools/build-pages.js with this file's text already in the HTML) and
 // says which in <html data-page-lang>. The English home page's head script sends a visitor
 // on to their language's page: ?lang= in the link, then their last choice on this device,
 // then the browser's language (see REVIEWED).
@@ -8,20 +8,20 @@
 // "app" are the Shia Namaz app's own reviewed strings (data/strings/<lang>.json). Everything
 // else here was written for the site and reviewed before it ships: az, tr, de, ar, fa and ur by
 // native readers; fr, gu, hi, ru and sw by ChatGPT through codex (2026-11-24), which the owner
-// counts as the final review from then on (no native reader). The city_* strings (az, de, ar city pages) by codex 2026-12-01; fa and ar's city_title_IQ 2026-12-02. German has no app translation at all. Arabic takes the same app strings
+// counts as the final review from then on (no native reader). The city_* strings (az, de, ar city pages) by codex 2026-12-01; Swedish, all of it, by codex 2026-12-07; fa and ar's city_title_IQ 2026-12-02. German has no app translation at all. Arabic takes the same app strings
 // as Azerbaijani and Turkish, plus its site text (reviewed 2026-11-06), and reads right to left:
 // its page says dir="rtl" and styles.css uses start/end, not left/right.
 (() => {
-  const LANGS = { en: 'English', az: 'Azərbaycanca', tr: 'Türkçe', de: 'Deutsch', fr: 'Français', ar: 'العربية', fa: 'فارسی', ur: 'اردو', gu: 'ગુજરાતી', hi: 'हिन्दी', ru: 'Русский', sw: 'Kiswahili' };
+  const LANGS = { en: 'English', az: 'Azərbaycanca', tr: 'Türkçe', de: 'Deutsch', fr: 'Français', ar: 'العربية', fa: 'فارسی', ur: 'اردو', gu: 'ગુજરાતી', hi: 'हिन्दी', ru: 'Русский', sw: 'Kiswahili', sv: 'Svenska' };
   // Arabic, Persian and Urdu dates in Western digits (5 نوفمبر), matching the times, which are always
   // written so. Persian asks for the Gregorian calendar: the browser's default for fa is the solar one.
-  const LOCALES = { en: undefined, az: 'az-Latn-AZ', tr: 'tr-TR', de: 'de-DE', fr: 'fr-FR', ar: 'ar-u-nu-latn', fa: 'fa-u-ca-gregory-nu-latn', ur: 'ur-u-nu-latn', gu: 'gu-IN', hi: 'hi-IN', ru: 'ru-RU', sw: 'sw' };
+  const LOCALES = { en: undefined, az: 'az-Latn-AZ', tr: 'tr-TR', de: 'de-DE', fr: 'fr-FR', ar: 'ar-u-nu-latn', fa: 'fa-u-ca-gregory-nu-latn', ur: 'ur-u-nu-latn', gu: 'gu-IN', hi: 'hi-IN', ru: 'ru-RU', sw: 'sw', sv: 'sv-SE' };
   const RTL = new Set(['ar', 'fa', 'ur']);
   // Languages the browser's own setting may pick. A language joins once its text has been
   // reviewed (a codex review is final); until then it is reachable only by the switcher or a ?lang= link.
   // The home page's head script (namaz/templates/timetable.html) lists the same codes (L), and
   // every language in LANGS (A), which a ?lang= link or the visitor's last choice may pick.
-  const REVIEWED = new Set(['en', 'az', 'tr', 'de', 'ar', 'fa', 'ur', 'fr', 'gu', 'hi', 'ru', 'sw']);  // az, tr, de reviewed 2026-11-03, ar 2026-11-06, fa, ur 2026-11-14, fr, gu, hi, ru, sw (codex) 2026-11-24
+  const REVIEWED = new Set(['en', 'az', 'tr', 'de', 'ar', 'fa', 'ur', 'fr', 'gu', 'hi', 'ru', 'sw', 'sv']);  // az, tr, de reviewed 2026-11-03, ar 2026-11-06, fa, ur 2026-11-14, fr, gu, hi, ru, sw (codex) 2026-11-24, sv (codex) 2026-12-07
 
   const T = {
     en: {
@@ -838,9 +838,78 @@
       sheet_approx_maghrib: 'Katika baadhi ya siku hizi jua halishuki hadi pembe ya Magharibi. Siku hizo, wakati wa sala ya Magharibi huwekwa pale jua linapokuwa chini kabisa ya upeo wa macho.',
       sheet_approx_angle: 'Katika baadhi ya siku hizi jua halifikii moja ya pembe; nyakati hizo zimehesabiwa kwa kanuni ya latitudo za juu.',
     },
+    // Swedish (2026-12-07): all site text, written for the site and reviewed by codex; occasion titles in
+    // site-only data/strings/sv.json. Sweden searches "bönetider <stad> shia" and "shia bönetider <stad>"
+    // (namaz/reports/long-tail-2026-12-07-de-se-gb.md). 24-hour clock, as Swedish timetables are.
+    sv: {
+      title: "Shia-bönetider idag i din stad | Shia Namaz",
+      description: "Dagens shiitiska bönetider (Ja'fari) i din stad: Fajr, Dhuhr, Asr, Maghrib efter solnedgången, Isha och shari'i-midnatt. Skriv ut ett vecko- eller månadsschema gratis.",
+      city_title: "Shia-bönetider idag i {name} | Shiitiska bönetider",
+      city_description: "Dagens shiitiska bönetider (Ja'fari) och tider för böneutrop i {name}, {country}: Fajr, Dhuhr, Asr, Maghrib efter solnedgången, Isha och shari'i-midnatt. Skriv ut ett månadsschema.",
+      city_kicker: "Shia-bönetider idag i",
+      city_maghrib_html: "I {name} infaller Maghrib {min} till {max} minuter efter solnedgången, beroende på årstid. <a href=\"/articles/why-maghrib-after-sunset\">Varför Maghrib infaller efter solnedgången</a>",
+      city_match: 'Om din moskés tider skiljer sig kan du justera tiderna under Beräkningsinställningar.',
+      cities_heading: 'Bönetider per stad', nearest_cities: 'Städer i närheten',
+      language: 'Språk', guides: 'Guider',
+      nav_times: 'Bönetider', get_app_long: 'Hämta appen', get_app_short: 'Appen',
+      your_city: 'Din stad', show_times: 'Visa tider',
+      heading: 'Dina bönetider',
+      intro_html: "Ja’fari-tider från Shia Namaz-appens egen beräkningsmotor, med <a href=\"/articles/why-maghrib-after-sunset\">Maghrib efter solnedgången</a>. Din stad sparas på den här enheten.",
+      type_city: "Skriv in stadens namn", search_placeholder: 'Börja skriva ett stadsnamn', city_choices: 'Stadsförslag',
+      use_location: 'Använd min plats', finding_location: 'Hämtar din plats…',
+      coords_summary: 'Ange eller klistra in koordinater',
+      coords_help_html: 'Klistra in två decimaltal, till exempel <strong>59.3293, 18.0686</strong>, eller skriv dem nedan.',
+      paste_coords: 'Klistra in koordinater', paste_placeholder: 'Latitud, longitud', use_these: "Använd koordinaterna",
+      latitude: 'Latitud', longitude: 'Longitud', use_entered: 'Använd angivna koordinater',
+      change_city: 'Byt stad', h24: "24-timmars", next: 'Nästa',
+      next_in: 'om {time}',
+      print_heading: 'Skriv ut ett schema', this_week: "Denna vecka", seven_days: '7 dagar',
+      this_month: "Denna månad", every_day: 'Varje dag', hijri_month: 'Hijri-månad', calendar: 'Kalender', preparing: 'Förbereder…',
+      settings: 'Beräkningsinställningar',
+      hijri_help: "Appen beräknar hijri-datumet utifrån när den första månskäran kan ses där du är. Datumet kan skilja sig med en dag från det som meddelas lokalt.",
+      method: 'Metod', method_QUM: 'Qom', method_TEHRAN: 'Teheran', method_CUSTOM: 'Egna vinklar',
+      method_line_QUM: 'Qom-metoden', method_line_TEHRAN: 'Teheran-metoden', method_line_CUSTOM: 'Egna vinklar',
+      zone_time: 'Tidszon {zone}',
+      method_help: 'Använd den metod som din moské rekommenderar.',
+      fajr_angle: 'Fajr-vinkel', isha_angle: 'Isha-vinkel', maghrib_angle: 'Maghrib-vinkel',
+      high_lat: 'Regel för höga breddgrader', hl_AUTO: 'Automatisk (rekommenderas)', hl_MIDDLE_OF_NIGHT: 'Mitten av natten',
+      hl_SEVENTH_OF_NIGHT: 'En sjundedel av natten', hl_TWILIGHT_ANGLE: "Vinkelbaserad",
+      time_zone: 'Tidszon', zone_help: 'Som standard används enhetens tidszon.',
+      include_imsak: 'Visa Imsak', imsak_minutes: 'Minuter före Fajr',
+      adjust_summary: 'Justera enskilda tider', adjust_help: 'Lägg till eller dra ifrån minuter så att tiderna stämmer med ett lokalt schema.',
+      update: 'Uppdatera schemat', privacy: 'Integritetspolicy', contact: 'Kontakt',
+      p_IMSAK: 'Imsak', p_FAJR: 'Fajr', p_SUNRISE: 'Soluppgång', p_DHUHR: 'Dhuhr', p_ASR: 'Asr', p_SUNSET: 'Solnedgång',
+      p_MAGHRIB: 'Maghrib', p_ISHA: 'Isha', p_MIDNIGHT: "Shari'i-midnatt", p_MIDNIGHT_short: 'Midnatt',
+      ah: 'e.H.',
+      no_city: 'Ingen stad hittades. Prova en annan stavning eller ange koordinater.',
+      loading_cities: 'Laddar städer…',
+      no_geolocation: "Platstjänster är inte tillgängliga här. Skriv in stadens namn eller ange koordinater.",
+      geolocation_failed: "Det gick inte att hämta din plats. Skriv in stadens namn eller ange koordinater i stället.",
+      my_location: 'Min plats', coordinates_label: 'Koordinater {lat}, {lon}',
+      enter_both: 'Ange både latitud och longitud.',
+      coords_range: 'Ange en latitud från -90 till 90 och en longitud från -180 till 180.',
+      paste_two: "Klistra in latitud och longitud som två decimaltal, till exempel 59.3293, 18.0686.",
+      bad_zone: 'Ange en giltig tidszon, till exempel Europe/Stockholm.',
+      approx_maghrib: "Vid den här tiden på året når solen inte Maghrib-vinkeln. Som tid för Maghrib används då det klockslag då solen står som lägst.",
+      approx_angle: 'Vid den här tiden på året når solen inte en av de valda vinklarna. Beräkningen använder regeln för höga breddgrader ovan.',
+      err_engine: "Det gick inte att ladda beräkningsmotorn för bönetider. Ladda om sidan och försök igen.",
+      err_engine_net: "Det gick inte att ladda beräkningsmotorn för bönetider. Kontrollera din internetanslutning och försök igen.",
+      err_angle: '{name}-vinkeln måste vara mellan 1 och 30 grader.',
+      err_maghrib_angle: 'Maghrib-vinkeln måste vara 0 eller mellan 1 och 30 grader.',
+      err_imsak: 'Imsak måste vara 0 till 120 minuter före Fajr.',
+      err_adjust: 'Justeringar måste vara mellan -120 och 120 minuter.',
+      err_search: 'Stadssökningen är inte tillgänglig. Kontrollera anslutningen eller ange koordinater.',
+      sheet_school: "Ja'fari", get_app: 'Hämta appen', on_stores: 'Shia Namaz på App Store och Google Play',
+      col_day: 'Dag', col_date: 'Datum', col_hijri: 'Hijri',
+      sheet_hijri_note: "Appen beräknar hijri-datumen utifrån när den första månskäran kan ses. Datumen kan avvika med en dag från dem som meddelas lokalt.",
+      sheet_hijri_note_city: "Appen beräknar hijri-datumen utifrån när den första månskäran kan ses i den här staden. Datumen kan avvika med en dag från dem som meddelas lokalt.",
+      sheet_occasions_note: "Datumen för högtids- och minnesdagarna bygger på vedertagna överleveringar inom den ja’faritiska traditionen.",
+      sheet_approx_maghrib: "Vissa av dessa dagar når solen inte Maghrib-vinkeln. För de dagarna anges Maghrib till det klockslag då solen står som lägst.",
+      sheet_approx_angle: 'Vissa av dessa dagar når solen inte en av vinklarna; de tiderna följer regeln för höga breddgrader.',
+    },
   };
 
-  // Hijri months: English as the engine has them; the others but German, French, Hindi, Russian and Swahili from the app.
+  // Hijri months: English as the engine has them; the others but German, French, Hindi, Russian, Swahili and Swedish from the app.
   const HIJRI = {
     en: ['Muharram', 'Safar', 'Rabiʻ al-Awwal', 'Rabiʻ al-Thani', 'Jumada al-Ula', 'Jumada al-Akhira', 'Rajab', 'Shaʻban', 'Ramadan', 'Shawwal', 'Dhu al-Qaʻda', 'Dhu al-Hijja'],
     az: ['Məhərrəm', 'Səfər', 'Rəbiüləvvəl', 'Rəbiülaxır', 'Cəmadiyələvvəl', 'Cəmadiyəlaxır', 'Rəcəb', 'Şaban', 'Ramazan', 'Şəvval', 'Zilqədə', 'Zilhiccə'],
@@ -853,6 +922,7 @@
     fr: ['Mouharram', 'Safar', 'Rabi‘ al-awwal', 'Rabi‘ ath-thani', 'Joumada al-oula', 'Joumada ath-thania', 'Rajab', 'Cha‘bane', 'Ramadan', 'Chawwal', 'Dhou al-qi‘da', 'Dhou al-hijja'],
     hi: ['मुहर्रम', 'सफ़र', 'रबीउल अव्वल', 'रबीउस्सानी', 'जमादिल अव्वल', 'जमादिस्सानी', 'रजब', 'शाबान', 'रमज़ान', 'शव्वाल', 'ज़िल-क़ादा', 'ज़िल-हिज्जा'],
     ru: ['Мухаррам', 'Сафар', 'Раби аль-авваль', 'Раби ас-сани', 'Джумада аль-уля', 'Джумада ас-сания', 'Раджаб', 'Шаабан', 'Рамадан', 'Шавваль', 'Зуль-када', 'Зуль-хиджа'],
+    sv: ['Muharram', 'Safar', 'Rabi al-awwal', 'Rabi al-thani', 'Jumada al-ula', 'Jumada al-akhira', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhul-qada', 'Dhul-hijja'],
     sw: ['Muharram', 'Safar', 'Rabiul Awwal', 'Rabiul Akhir', 'Jamadul Awwal', 'Jamadul Akhir', 'Rajab', 'Shaaban', 'Ramadhani', 'Shawwal', 'Dhul Qaada', 'Dhul Hijja'],
   };
 
