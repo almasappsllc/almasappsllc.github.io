@@ -15,7 +15,7 @@
   const HIJRI_MONTHS = ["Muharram", "Safar", "Rabiʻ al-Awwal", "Rabiʻ al-Thani", "Jumada al-Ula", "Jumada al-Akhira", "Rajab", "Shaʻban", "Ramadan", "Shawwal", "Dhu al-Qaʻda", "Dhu al-Hijja"];
   const COUNTRY_NAMES = {
     AE: 'United Arab Emirates', AF: 'Afghanistan', AU: 'Australia', AZ: 'Azerbaijan', BH: 'Bahrain',
-    CA: 'Canada', DE: 'Germany', FR: 'France', GB: 'United Kingdom', GE: 'Georgia', IN: 'India',
+    CA: 'Canada', CD: 'DR Congo', DE: 'Germany', FR: 'France', GB: 'United Kingdom', GE: 'Georgia', HK: 'Hong Kong', IN: 'India',
     IQ: 'Iraq', IR: 'Iran', KW: 'Kuwait', LB: 'Lebanon', NO: 'Norway', OM: 'Oman', PK: 'Pakistan',
     QA: 'Qatar', RU: 'Russia', SA: 'Saudi Arabia', SE: 'Sweden', SY: 'Syria', TR: 'Turkey',
     US: 'United States',
