@@ -227,7 +227,7 @@
       sheet_approx_angle: 'Bu günlerin bazılarında güneş açılardan birine ulaşmaz; bu vakitler yüksek enlem kuralıyla hesaplanır.',
     },
     de: {
-      title: 'Schiitische Gebetszeiten heute für Ihre Stadt | Shia Namaz',
+      title: 'Shia-Gebetszeiten heute in Ihrer Stadt | Schiitische Gebetszeiten',
       description: "Schiitische Gebetszeiten heute für Ihren Ort (Ja'fari): Fadschr, Dhuhr, Asr, Maghrib nach Sonnenuntergang, Ischa und Schar'i-Mitternacht. Monatsplan drucken.",
       city_title: 'Shia-Gebetszeiten heute in {name} | Schiitische Gebetszeiten',
       city_description: "Shia-Gebetszeiten (Ja'fari) heute in {name}, {country}: Fadschr, Dhuhr, Asr, Maghrib nach Sonnenuntergang, Ischa und Schar'i-Mitternacht. Monatsplan drucken.",
@@ -238,7 +238,7 @@
       language: 'Sprache', guides: 'Ratgeber',
       nav_times: 'Gebetszeiten', get_app_long: 'App herunterladen', get_app_short: 'App',
       your_city: 'Ihre Stadt', show_times: 'Zeiten anzeigen',
-      heading: 'Ihre Gebetszeiten',
+      heading: 'Shia-Gebetszeiten für Ihre Stadt',
       intro_html: 'Ja’fari-Gebetszeiten, berechnet mit der Engine der Shia-Namaz-App, mit <a href="/articles/why-maghrib-after-sunset">Maghrib nach Sonnenuntergang</a>. Ihre Stadt wird auf diesem Gerät gespeichert.',
       type_city: 'Stadt eingeben', search_placeholder: 'Stadtnamen eingeben', city_choices: 'Stadtauswahl',
       use_location: 'Meinen Standort verwenden', finding_location: 'Standort wird ermittelt…',
@@ -304,6 +304,8 @@
       city_title: 'مواقيت الصلاة للشيعة في {name} اليوم | موعد الأذان',
       city_description: 'مواقيت الصلاة والأذان اليوم في {name}، {country} وفق المذهب الجعفري: الفجر والظهر والعصر والمغرب بعد الغروب والعشاء ومنتصف الليل الشرعي. اطبع جدول الشهر.',
       city_kicker: 'مواقيت الصلاة للشيعة اليوم في',
+      // The dated line the Pages Function writes into the HTML (cities.json "today_local").
+      today_line: 'مواقيت الصلاة للشيعة في {name} اليوم {date} (المذهب الجعفري، {method}): {times}.',
       city_maghrib_html: 'في {name}، يتراوح عدد الدقائق من غروب الشمس إلى دخول وقت المغرب بين {min} و{max} على مدار السنة. <a href="/articles/why-maghrib-after-sunset">لماذا يدخل وقت المغرب بعد غروب الشمس؟</a>',
       city_match: 'إذا اختلفت المواقيت المعروضة عن مواقيت مسجدك، فيمكنك ضبطها من «إعدادات الحساب» لتوافق مواقيت المسجد.',
       cities_heading: 'مواقيت الصلاة حسب المدينة', nearest_cities: 'أقرب المدن',

@@ -1,4 +1,4 @@
-// Cloudflare Pages Function: writes today's times into the English city pages (namaz/tools/build-pages.js).
+// Cloudflare Pages Function: writes today's times into the English city pages, and Lebanon's Arabic ones (namaz/tools/build-pages.js).
 // _routes.json, written by the same build, keeps assets, guides and other languages' pages away from it.
 // A city page holds <!--today--> inside <p class="today-line"> and <!--rows--> inside the timetable's
 // <tbody>; this replaces them with the day's sentence and rows from /data/today/<slug>.json, "today"
@@ -12,23 +12,26 @@ const TODAY = '<!--today-->';
 const ROWS = '<!--rows-->';
 const MARKERS = new Set([1, 4]); // Sunrise and Sunset: quieter rows, as app.js marks them
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const longDate = date => new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const longDate = (date, locale) => new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
   .format(new Date(`${date}T12:00:00Z`));
 
 export async function onRequestGet({ request, env, next }) {
   const page = await next();
   try {
     if (page.status !== 200 || !(page.headers.get('content-type') || '').includes('text/html')) return page;
-    const slug = new URL(request.url).pathname.split('/')[1];
-    if (!/^[a-z0-9-]+$/.test(slug)) return page;
+    // /<slug>/, or /<lang>/<slug>/ for a localized page with its own file (cities.json "today_local").
+    const parts = new URL(request.url).pathname.split('/').filter(Boolean);
+    if (parts.length < 1 || parts.length > 2 || !parts.every(part => /^[a-z0-9-]+$/.test(part))) return page;
+    const slug = parts.join('/');
     const data = await env.ASSETS.fetch(new URL(`/data/today/${slug}.json`, request.url));
     if (!data.ok) return page;
-    const { zone, lead, names, table, days } = await data.json();
+    const { zone, lead, names, table, days, line: sentence, locale = 'en-GB', comma = ', ' } = await data.json();
     const date = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     const times = days[date];
     const html = await page.clone().text();
     if (!times || !html.includes(TODAY)) return page;
-    const line = `Today, ${longDate(date)}, ${lead}: ` + times.map((time, i) => names[i] && `${names[i]} ${time}`).filter(Boolean).join(', ') + '.';
+    const list = times.map((time, i) => names[i] && `${names[i]} ${time}`).filter(Boolean).join(comma);
+    const line = sentence ? sentence.replace('{date}', longDate(date, locale)).replace('{times}', list) : `Today, ${longDate(date, locale)}, ${lead}: ${list}.`;
     const rows = times.map((time, i) => {
       const [clock, period] = time.split(' ');
       return `<tr${MARKERS.has(i) ? ' class="marker"' : ''}><th scope="row">${esc(table[i])}</th><td>${esc(clock)}<span class="period">${esc(period)}</span></td></tr>`;
