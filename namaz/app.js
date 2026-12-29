@@ -47,7 +47,8 @@ const howItWorks=(()=>{
     const maghrib=!angles.maghrib?'how_MAGHRIB_SUNSET':custom?'how_MAGHRIB_CUSTOM':'how_MAGHRIB';
     const rows=['FAJR','DHUHR','ASR','MAGHRIB','ISHA','MIDNIGHT'].map(id=>`<li><strong>${prayerName(id)}:</strong> ${t(id==='MAGHRIB'?maghrib:'how_'+id,shown)}</li>`).join('');
     note.innerHTML=`<h2>${t('how_heading')}</h2><p>${t('how_lead_'+(custom||method==='TEHRAN'?method:'QUM'))}</p><ul>${rows}</ul><p>${t('how_differ_html')}</p><p>${t('how_who_html')}</p>`;
-    note.querySelector('.how-contact').setAttribute('href',document.querySelector('.site-footer a[href^="mailto:"]').getAttribute('href'));
+    // The footer's link, found by name: Cloudflare hides its mailto: until a script of its own runs.
+    note.querySelector('.how-contact').setAttribute('href',document.querySelector('.site-footer [data-i18n="contact"]')?.getAttribute('href')||'/');
   }
   return {toggle,update};
 })();
