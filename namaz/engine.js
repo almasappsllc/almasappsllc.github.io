@@ -282,7 +282,7 @@
     };
   }
 
-  window.NamazEngine = { clock, nearestPlace, occasions, strings, ready, compute, computeOn, hijriMonth, searchCities, prepareSearch, zoneFor, zoneAt, loadScript, HIJRI_MONTHS };
+  window.NamazEngine = { METHODS, clock, nearestPlace, occasions, strings, ready, compute, computeOn, hijriMonth, searchCities, prepareSearch, zoneFor, zoneAt, loadScript, HIJRI_MONTHS };
   // The engine is preloaded by the page; start it once the page is idle so the first
   // timetable after picking a city is instant.
   const warm = () => ready().catch(() => {});

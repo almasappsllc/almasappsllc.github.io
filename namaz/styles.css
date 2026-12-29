@@ -345,3 +345,16 @@ main{max-width:1040px}
 /* Arabic weekday names are longer than the Latin abbreviations. */
 [dir=rtl] .sheet-month .sheet-table .col-day{width:16%}
 [dir=rtl] .sheet-month .wd{width:13mm}
+/* "How it works" (app.js): the link beside the method, on its own line on a phone, and the note it opens. */
+.method-line .text-button{padding:8px 0;margin:-8px 0;border:0}
+.method-line .text-button:hover{text-decoration:underline}
+@media(max-width:600px){.method-line .dot{display:none}.method-line .text-button{display:block;margin:0 0 -8px}}
+.how-note{margin-top:18px;padding:18px 18px 4px;border:1px solid var(--line);border-radius:8px;background:#fbfbf8}
+.how-note[hidden]{display:none}
+.how-note h2{margin:0 0 10px;font:normal 23px/1.25 var(--serif);letter-spacing:-.01em}
+.how-note p,.how-note ul{margin:0 0 14px;font-size:15px;line-height:1.6}
+.how-note ul{padding-inline-start:18px}
+.how-note li{margin:0 0 6px}
+.how-note a,.how-note button{padding:0;border:0;background:none;color:var(--green-dark);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+[dir=rtl] .how-note p,[dir=rtl] .how-note ul{font-size:16px;line-height:1.75}
+[dir=rtl] .how-note h2{letter-spacing:0}

@@ -24,6 +24,33 @@ buildAdjustments();
 // 12-hour one (ص/م in Arabic), as do Urdu, Gujarati, Hindi and Swahili readers. A saved choice still wins.
 if(!['en','ar','ur','gu','hi','sw'].includes(NamazI18n.lang))clockToggle.checked=true;
 
+// "How it works" beside the method: a short note on how each time is worked out, in the angles in
+// use. Built here and not in the HTML, so hundreds of city pages don't each repeat the same words
+// to search engines. Only in a language that has the note's text (how_* in i18n.js).
+const howItWorks=(()=>{
+  if(!NamazI18n.strings[NamazI18n.lang].how_link)return null;
+  const toggle=document.createElement('button'),note=document.createElement('section');
+  toggle.id='how-toggle';toggle.type='button';toggle.className='text-button';toggle.textContent=t('how_link');
+  toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','how-it-works');
+  note.id='how-it-works';note.className='how-note';note.hidden=true;note.setAttribute('aria-label',t('how_heading'));
+  document.querySelector('.method-row').after(note);
+  toggle.addEventListener('click',()=>{note.hidden=!note.hidden;toggle.setAttribute('aria-expanded',String(!note.hidden))});
+  note.addEventListener('click',event=>{
+    if(!(event.target instanceof Element&&event.target.closest('.how-settings')))return;
+    const settings=document.querySelector('.settings-details');
+    settings.open=true;settings.scrollIntoView({block:'start'});settings.querySelector('summary').focus({preventScroll:true});
+  });
+  function update(){
+    const {method,fajrAngle,ishaAngle,maghribAngle}=computeSettings(),custom=method==='CUSTOM';
+    const angles=custom?{fajr:Number(fajrAngle),isha:Number(ishaAngle),maghrib:Number(maghribAngle)}:NamazEngine.METHODS[method]||NamazEngine.METHODS.QUM;
+    const number=new Intl.NumberFormat(NamazI18n.locale||'en'),shown=Object.fromEntries(Object.entries(angles).map(([id,angle])=>[id,number.format(angle)]));
+    const maghrib=!angles.maghrib?'how_MAGHRIB_SUNSET':custom?'how_MAGHRIB_CUSTOM':'how_MAGHRIB';
+    const rows=['FAJR','DHUHR','ASR','MAGHRIB','ISHA','MIDNIGHT'].map(id=>`<li><strong>${prayerName(id)}:</strong> ${t(id==='MAGHRIB'?maghrib:'how_'+id,shown)}</li>`).join('');
+    note.innerHTML=`<h2>${t('how_heading')}</h2><p>${t('how_lead_'+(custom||method==='TEHRAN'?method:'QUM'))}</p><ul>${rows}</ul><p>${t('how_differ_html')}</p><p>${t('how_who_html')}</p>`;
+    note.querySelector('.how-contact').setAttribute('href',document.querySelector('.site-footer a[href^="mailto:"]').getAttribute('href'));
+  }
+  return {toggle,update};
+})();
 function methodLabel(){return t('method_line_'+(['QUM','TEHRAN','CUSTOM'].includes(methodSelect.value)?methodSelect.value:'QUM'))}
 const siteUrl=(location.host+location.pathname).replace(/index\.html$/,'').replace(/\/$/,'');
 // A city page (/london/, built by namaz/tools/build-pages.js) names its city in the HTML.
@@ -204,6 +231,10 @@ function showPending(zone){
   const [year,month,day]=localDateInZone(zone).split('-').map(Number);
   document.querySelector('#gregorian-date').textContent=NamazI18n.dateFormat({weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date(Date.UTC(year,month-1,day,12)));
   document.querySelector('#method-line').textContent=`${methodLabel()} · ${t('zone_time',{zone:zone.replace(/_/g,' ')})}`;
+  if(howItWorks){
+    const dot=document.createElement('span');dot.className='dot';dot.textContent=' · ';
+    document.querySelector('#method-line').append(dot,howItWorks.toggle);howItWorks.update();
+  }
   tableMessage.hidden=true;
   scheduleScreen.classList.add('is-loading');scheduleScreen.setAttribute('aria-busy','true');
   const body=document.querySelector('#prayer-rows');
