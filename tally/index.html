@@ -40,7 +40,9 @@
   .stores a { background: #17130f; color: #fff; text-decoration: none; font-size: 18px; font-weight: 650; padding: 16px 24px; border-radius: 14px; }
   .stores a:hover { background: #3a332c; }
   .stores a:focus-visible { outline: 3px solid #c8553d; outline-offset: 3px; }
-  .shot { width: 100%; height: auto; border-radius: 22px; box-shadow: 0 14px 40px #0003; display: block; }
+  .phone { position: relative; width: 100%; padding: 10px; border-radius: 54px; background: #17130f; box-shadow: inset 0 0 0 2px #4a443d, 0 18px 44px #0003; }
+  .phone::before { content: ''; position: absolute; top: 20px; left: 50%; width: 29%; height: 25px; border-radius: 13px; background: #000; transform: translateX(-50%); }
+  .phone img { width: 100%; height: auto; border-radius: 44px; display: block; }
   footer { max-width: 880px; margin: 48px auto 0; font-size: 14px; color: #6e6864; }
   footer a { color: inherit; }
   @media (max-width: 720px) {
@@ -48,7 +50,7 @@
     main { grid-template-columns: 1fr; gap: 36px; }
     h1 { font-size: 38px; }
     .stores a { flex: 1 1 100%; text-align: center; }
-    .shot { max-width: 300px; margin: 0 auto; }
+    .phone { max-width: 300px; margin: 0 auto; }
   }
 </style>
 </head>
@@ -63,7 +65,7 @@
       <a id="android" href="https://play.google.com/store/apps/details?id=com.almasapps.tally">Get it for Android</a>
     </div>
   </div>
-  <img class="shot" src="year.jpg" alt="Tally's year view: four habits, each with a grid of squares for the days done" width="618" height="1100">
+  <div class="phone"><img src="iphone.jpg" alt="Tally's year view on an iPhone: four habits, each with a grid of squares for the days done" width="660" height="1434"></div>
 </main>
 <footer><a href="/tally-privacy.html">Privacy</a> · <a href="/">Almas Apps</a></footer>
 <script>
