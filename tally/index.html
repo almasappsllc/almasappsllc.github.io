@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally: Habit Tracker for iPhone and Android</title>
+<meta name="description" content="Tally keeps every habit on one page, with your whole year at a glance. Free for up to 3 habits, on iPhone and Android. No account needed.">
+<link rel="canonical" href="https://almasappsllc.github.io/tally/">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Tally: Habit Tracker">
+<meta property="og:description" content="Every habit on one page. Free for up to 3 habits, on iPhone and Android.">
+<meta property="og:image" content="https://almasappsllc.github.io/tally/share.jpg">
+<meta property="og:url" content="https://almasappsllc.github.io/tally/">
+<script>
+  // The one link for social profiles: phones go straight to their own store, computers see the page.
+  // ?s=ig (letters, digits, dashes) names the source in both stores' campaign reports; ?stay keeps a phone here.
+  (function () {
+    var q = new URLSearchParams(location.search), s = q.get('s') || '';
+    var from = 'tally-' + (/^[a-z0-9-]{1,20}$/.test(s) ? s : 'page');
+    var ua = navigator.userAgent;
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    window.STORES = {
+      ios: 'https://apps.apple.com/app/id6822537931?pt=129521517&ct=' + from + '&mt=8',
+      android: 'https://play.google.com/store/apps/details?id=com.almasapps.tally&referrer=' + encodeURIComponent('utm_source=' + from + '&utm_medium=social')
+    };
+    var store = /Android/.test(ua) ? STORES.android : ios ? STORES.ios : '';
+    if (store && !q.has('stay')) location.replace(store);
+  })();
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #17130f; min-height: 100vh; padding: 56px 24px 40px;
+    background: #f4f1ec repeating-linear-gradient(transparent 0 35px, #dfdad1 35px 36px); }
+  main { max-width: 880px; margin: 0 auto; display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
+  .icon { width: 84px; height: 84px; border-radius: 19px; box-shadow: 0 0 0 1px #0001, 0 8px 22px #0002; display: block; margin-bottom: 24px; }
+  h1 { font-size: 46px; line-height: 1.05; letter-spacing: -.03em; }
+  p { font-size: 19px; line-height: 1.5; color: #514b45; margin: 18px 0 28px; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; }
+  .stores a { background: #17130f; color: #fff; text-decoration: none; font-size: 18px; font-weight: 650; padding: 16px 24px; border-radius: 14px; }
+  .stores a:hover { background: #3a332c; }
+  .stores a:focus-visible { outline: 3px solid #c8553d; outline-offset: 3px; }
+  .shot { width: 100%; height: auto; border-radius: 22px; box-shadow: 0 14px 40px #0003; display: block; }
+  footer { max-width: 880px; margin: 48px auto 0; font-size: 14px; color: #6e6864; }
+  footer a { color: inherit; }
+  @media (max-width: 720px) {
+    body { padding-top: 36px; }
+    main { grid-template-columns: 1fr; gap: 36px; }
+    h1 { font-size: 38px; }
+    .stores a { flex: 1 1 100%; text-align: center; }
+    .shot { max-width: 300px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <img class="icon" src="icon.png" alt="" width="84" height="84">
+    <h1>Tally keeps every habit on one page</h1>
+    <p>Tick off the day, miss one, come back. Your whole year stays in view. Free for up to 3 habits, no account needed.</p>
+    <div class="stores">
+      <a id="ios" href="https://apps.apple.com/app/id6822537931">Get it for iPhone</a>
+      <a id="android" href="https://play.google.com/store/apps/details?id=com.almasapps.tally">Get it for Android</a>
+    </div>
+  </div>
+  <img class="shot" src="year.jpg" alt="Tally's year view: four habits, each with a grid of squares for the days done" width="618" height="1100">
+</main>
+<footer><a href="/tally-privacy.html">Privacy</a> · <a href="/">Almas Apps</a></footer>
+<script>
+  document.getElementById('ios').href = STORES.ios;
+  document.getElementById('android').href = STORES.android;
+</script>
+</body>
+</html>
