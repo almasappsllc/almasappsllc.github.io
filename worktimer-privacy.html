@@ -15,7 +15,7 @@
 <body>
 
 <h1>Privacy Policy — ETA</h1>
-<p class="muted">Last updated: December 24, 2026</p>
+<p class="muted">Last updated: January 1, 2027</p>
 
 <p>
   ETA (“the app”), called Work Timer before version 2.5, is developed by <strong>Almas Apps</strong> (“we”, “us”).
@@ -26,7 +26,16 @@
 <p>
   <strong>Nothing.</strong> The app has no account, no ads and no analytics, and it does not request
   internet access. Your schedule, task names, locations you type in and settings are stored on your device.
-  The app never reads your device's location.
+</p>
+
+<h2>Location (optional, from version 2.7)</h2>
+<p>
+  If you set Friday to start at solar noon, the app asks for your <strong>approximate</strong> location to work
+  out that time where you are. It is read only while the app is open and that setting is on. Only the longitude
+  is kept, on your device. The app never sends it to us or anyone else, and it is not in the backup files you
+  save (Android's own device backup, described below, may include it). It is erased when you turn the setting off, or the next time you open the app after
+  taking the permission away. If you say no, the app uses your time zone's main city instead. Before version 2.7
+  the app never read your device's location.
 </p>
 
 <h2>Backups you choose to make</h2>
@@ -50,6 +59,8 @@
       — to ring at the right minute.</li>
   <li><strong>Run at startup</strong> (<code>RECEIVE_BOOT_COMPLETED</code>)
       — to set your alarms again after the device restarts.</li>
+  <li><strong>Approximate location</strong> (<code>ACCESS_COARSE_LOCATION</code>, optional)
+      — for the Friday solar noon setting described above.</li>
   <li><strong>Foreground service, wake lock and vibration</strong>
       — to keep an alarm ringing and vibrating until it is dismissed or times out.</li>
 </ul>
